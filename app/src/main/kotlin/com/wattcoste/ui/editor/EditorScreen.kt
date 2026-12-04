@@ -48,6 +48,7 @@ import com.wattcoste.R
 import com.wattcoste.domain.model.ApplianceCategory
 import com.wattcoste.domain.model.ApplianceForm
 import com.wattcoste.domain.model.ApplianceForm.Field
+import com.wattcoste.domain.model.ValidationError
 import com.wattcoste.domain.preset.AppliancePreset
 import com.wattcoste.ui.components.InfoNote
 import com.wattcoste.ui.components.NumberField
@@ -134,9 +135,9 @@ fun EditorScreen(
             )
             CategoryDropdown(form.category) { onFormChange(form.copy(category = it)) }
 
-            ConsumptionSection(form, state, onFormChange)
-            StandbySection(form, state, onFormChange)
-            TouSection(form, state, onFormChange)
+            ConsumptionSection(form, state.errors, onFormChange)
+            StandbySection(form, state.errors, onFormChange)
+            TouSection(form, state.errors, onFormChange)
 
             NumberField(
                 value = form.purchasePrice,
@@ -218,7 +219,11 @@ private fun CategoryDropdown(selected: ApplianceCategory, onSelected: (Appliance
 }
 
 @Composable
-private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onFormChange: (ApplianceForm) -> Unit) {
+internal fun ConsumptionSection(
+    form: ApplianceForm,
+    errors: Map<Field, ValidationError>,
+    onFormChange: (ApplianceForm) -> Unit,
+) {
     val modes = listOf(
         ApplianceForm.InputMode.POWER to R.string.editor_mode_power,
         ApplianceForm.InputMode.ENERGY_LABEL to R.string.editor_mode_label,
@@ -230,7 +235,7 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
             value = form.annualKwh,
             onValueChange = { onFormChange(form.copy(annualKwh = it)) },
             label = R.string.editor_annual_kwh,
-            error = state.errors[Field.ANNUAL_KWH],
+            error = errors[Field.ANNUAL_KWH],
             modifier = Modifier.fillMaxWidth(),
         )
         return
@@ -241,7 +246,7 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
             value = form.power,
             onValueChange = { onFormChange(form.copy(power = it)) },
             label = R.string.editor_power,
-            error = state.errors[Field.POWER],
+            error = errors[Field.POWER],
             modifier = Modifier.weight(1f),
             testTag = TestTags.POWER_FIELD,
         )
@@ -258,7 +263,7 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
             value = form.hours,
             onValueChange = { onFormChange(form.copy(hours = it)) },
             label = R.string.editor_hours,
-            error = state.errors[Field.HOURS],
+            error = errors[Field.HOURS],
             modifier = Modifier.weight(1f),
             testTag = TestTags.HOURS_FIELD,
         )
@@ -266,7 +271,7 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
             value = form.minutes,
             onValueChange = { onFormChange(form.copy(minutes = it)) },
             label = R.string.editor_minutes,
-            error = state.errors[Field.MINUTES],
+            error = errors[Field.MINUTES],
             decimal = false,
             modifier = Modifier.weight(1f),
         )
@@ -276,7 +281,7 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
             value = form.daysPerWeek,
             onValueChange = { onFormChange(form.copy(daysPerWeek = it)) },
             label = R.string.editor_days,
-            error = state.errors[Field.DAYS_PER_WEEK],
+            error = errors[Field.DAYS_PER_WEEK],
             decimal = false,
             modifier = Modifier.weight(1f),
         )
@@ -284,7 +289,7 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
             value = form.dutyCyclePct,
             onValueChange = { onFormChange(form.copy(dutyCyclePct = it)) },
             label = R.string.editor_duty,
-            error = state.errors[Field.DUTY_CYCLE],
+            error = errors[Field.DUTY_CYCLE],
             modifier = Modifier.weight(1f),
         )
     }
@@ -295,28 +300,36 @@ private fun ConsumptionSection(form: ApplianceForm, state: EditorUiState, onForm
 }
 
 @Composable
-private fun StandbySection(form: ApplianceForm, state: EditorUiState, onFormChange: (ApplianceForm) -> Unit) {
+internal fun StandbySection(
+    form: ApplianceForm,
+    errors: Map<Field, ValidationError>,
+    onFormChange: (ApplianceForm) -> Unit,
+) {
     SectionTitle(stringResource(R.string.editor_standby_section))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumberField(
             value = form.standbyW,
             onValueChange = { onFormChange(form.copy(standbyW = it)) },
             label = R.string.editor_standby_w,
-            error = state.errors[Field.STANDBY_W],
+            error = errors[Field.STANDBY_W],
             modifier = Modifier.weight(1f),
         )
         NumberField(
             value = form.standbyHours,
             onValueChange = { onFormChange(form.copy(standbyHours = it)) },
             label = R.string.editor_standby_hours,
-            error = state.errors[Field.STANDBY_HOURS],
+            error = errors[Field.STANDBY_HOURS],
             modifier = Modifier.weight(1f),
         )
     }
 }
 
 @Composable
-private fun TouSection(form: ApplianceForm, state: EditorUiState, onFormChange: (ApplianceForm) -> Unit) {
+internal fun TouSection(
+    form: ApplianceForm,
+    errors: Map<Field, ValidationError>,
+    onFormChange: (ApplianceForm) -> Unit,
+) {
     SectionTitle(stringResource(R.string.editor_tou_section))
     val modes = listOf(
         ApplianceForm.TouMode.PERCENTAGES to R.string.editor_tou_percent,
@@ -328,12 +341,12 @@ private fun TouSection(form: ApplianceForm, state: EditorUiState, onFormChange: 
             value = form.startHour,
             onValueChange = { onFormChange(form.copy(startHour = it)) },
             label = R.string.editor_start_hour,
-            error = state.errors[Field.START_HOUR],
+            error = errors[Field.START_HOUR],
             decimal = false,
             modifier = Modifier.fillMaxWidth(),
         )
     } else {
-        val error = state.errors[Field.TOU_PERCENTAGES]
+        val error = errors[Field.TOU_PERCENTAGES]
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(form.peakPct, {
                 onFormChange(form.copy(peakPct = it))

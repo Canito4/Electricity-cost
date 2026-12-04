@@ -22,3 +22,7 @@ data class ResultRoute(val id: Long)
 /** Ajustes de tarifa e impuestos. */
 @Serializable
 data object SettingsRoute
+
+/** Comparador de escenarios y modelos. */
+@Serializable
+data object CompareRoute

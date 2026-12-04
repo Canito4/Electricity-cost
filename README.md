@@ -4,7 +4,7 @@ App Android nativa que calcula cuánto cuesta la electricidad de cada electrodom
 y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctrico español
 (tarifa de acceso 2.0TD, PVPC).
 
-> **Estado:** fases 1 y 2 de 4 terminadas: dominio, persistencia, calculadora y Mi hogar.
+> **Estado:** fases 1 a 3 de 4 terminadas: dominio, persistencia, calculadora, Mi hogar, tarifas por tramos, comparador y gráficos.
 
 > **Aviso:** los precios por defecto (0,15 €/kWh y los precios por tramo) son **de ejemplo** y
 > los consumos de los presets son **estimaciones**. Ajústalos con los datos de tu factura y de tus aparatos.
@@ -33,7 +33,8 @@ y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctri
 | Franja más barata del PVPC | Dominio ✔ (descarga en fase 4) |
 | Validación de entradas | Dominio ✔ |
 | Persistencia (Room + DataStore), calculadora, resultado, Mi hogar y ajustes | App ✔ |
-| Comparador, gráficos, PVPC, exportar/importar, catalán | Fases 3-4 |
+| Comparador con gráfico de barras y tabla; gráfico circular en Mi hogar | App ✔ |
+| PVPC, exportar/importar, compartir, catalán | Fase 4 |
 
 ## Arquitectura
 
@@ -72,6 +73,8 @@ una función `@Composable` sin estado que lo pinta (fácil de previsualizar y pr
 | `ui/home` | Mi hogar: totales, lista, ranking, CO₂ y consejos |
 | `ui/editor` | alta y edición con buscador de presets y validación en línea |
 | `ui/result` | coste por día, semana, mes y año con desglose |
+| `ui/compare` | comparador de escenarios y de modelos (ahorro y años de retorno) |
+| `ui/charts` | gráfico de barras y gráfico circular hechos con Compose |
 | `ui/settings` | tarifa simple o 2.0TD, impuestos y factor de CO₂ (se guardan al momento) |
 | `ui/navigation` | rutas tipadas y barra inferior |
 | `ui/format` | formato de moneda y números según el idioma |
@@ -152,7 +155,7 @@ El wrapper descarga la versión correcta de Gradle (9.9.3).
 | --- | --- | --- |
 | `:domain` | todos los casos de uso de cálculo, calendario 2.0TD, presets y validación | JUnit 6 + Truth |
 | `:data` | guardado y lectura de aparatos (Room) y de ajustes (DataStore) | JUnit 4 + Robolectric |
-| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques | Compose UI Test + Hilt + Robolectric |
+| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques; comparador (ahorro, retorno y recálculo al cambiar la tarifa) | Compose UI Test + Hilt + Robolectric |
 
 ### Versiones principales
 
@@ -181,7 +184,11 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
 7. **Impuestos en el desglose.** Se calculan sobre la suma de energía activa y standby; el desglose
    muestra energía, standby e impuestos (IE + IVA) por separado.
 8. **Comparador.** El ahorro y el retorno usan el coste anual con impuestos. Si el modelo nuevo no
-   ahorra, no hay periodo de retorno.
+   ahorra, no hay periodo de retorno. Los escenarios no se guardan: viven mientras la pantalla está abierta.
+9. **Gráficos con Compose, sin Vico.** Las barras y el circular son sencillos, así que se dibujan con
+   Compose (`ui/charts`). Así no hay otra dependencia y cada barra tiene su texto para lectores de pantalla.
+10. **Mes y año con etiqueta energética.** El año se calcula como semana × 52 (364 días), igual que en
+    el modo por potencia, así que una etiqueta de 365 kWh da 364 kWh/año en la app.
 
 ## Limitaciones conocidas
 
@@ -195,5 +202,5 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
 
 - [x] **Fase 1:** dominio y tests de cálculo.
 - [x] **Fase 2:** Room, DataStore, Hilt, calculadora y Mi hogar.
-- [ ] **Fase 3:** tarifas por tramos, comparador y gráficos.
+- [x] **Fase 3:** tarifas por tramos, comparador y gráficos.
 - [ ] **Fase 4:** PVPC, exportar/importar, compartir, catalán y accesibilidad.

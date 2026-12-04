@@ -102,6 +102,33 @@
     <string name="result_kwh_value">%1$s kWh</string>
     <string name="result_not_found">Este electrodoméstico ya no existe.</string>
 
+    <!-- Comparador -->
+    <string name="compare_title">Comparador</string>
+    <string name="compare_mode_scenarios">Escenarios de uso</string>
+    <string name="compare_mode_models">Viejo frente a nuevo</string>
+    <string name="compare_scenarios_help">Compara distintas formas de usar el mismo aparato, por ejemplo la lavadora a 40 °C en punta frente a 30 °C en valle.</string>
+    <string name="compare_models_help">Compara tu aparato actual con uno nuevo para ver cuánto ahorrarías y en cuántos años amortizas la compra.</string>
+    <string name="compare_load_base">Partir de un aparato guardado</string>
+    <string name="compare_load_saved">Copiar de un aparato guardado</string>
+    <string name="compare_scenario_name">Nombre del escenario</string>
+    <string name="compare_add_scenario">Añadir escenario</string>
+    <string name="compare_remove_scenario">Quitar escenario</string>
+    <string name="compare_annual_cost">Coste anual</string>
+    <string name="compare_cheapest">Más barato</string>
+    <string name="compare_table">Detalle</string>
+    <string name="compare_col_option">Opción</string>
+    <string name="compare_col_kwh">kWh/año</string>
+    <string name="compare_col_cost">€/año</string>
+    <string name="compare_col_extra">Sobrecoste</string>
+    <string name="compare_old_model">Modelo actual</string>
+    <string name="compare_new_model">Modelo nuevo</string>
+    <string name="compare_annual_saving">Ahorro anual</string>
+    <string name="compare_payback">Retorno de la inversión</string>
+    <string name="compare_years">%1$s años</string>
+    <string name="compare_payback_never">No se amortiza (no hay ahorro)</string>
+    <string name="compare_payback_no_price">Indica el precio de compra</string>
+    <string name="home_others">Otros</string>
+
     <!-- Ajustes -->
     <string name="settings_title">Tarifa e impuestos</string>
     <string name="settings_tariff_simple">Precio único</string>

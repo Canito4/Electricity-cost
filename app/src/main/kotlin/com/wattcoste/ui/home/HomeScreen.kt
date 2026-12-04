@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -36,6 +37,8 @@ import com.wattcoste.R
 import com.wattcoste.domain.model.HouseholdItem
 import com.wattcoste.domain.model.HouseholdSummary
 import com.wattcoste.domain.model.SavingTip
+import com.wattcoste.ui.charts.ChartEntry
+import com.wattcoste.ui.charts.PieChart
 import com.wattcoste.ui.components.ContentCard
 import com.wattcoste.ui.components.InfoNote
 import com.wattcoste.ui.components.LabelValueRow
@@ -107,6 +110,8 @@ private fun HomeContent(
         items(summary.items, key = { it.appliance.id }) { item ->
             ApplianceRow(item, fmt, onClick = { onOpen(item.appliance.id) })
         }
+        item { SectionTitle(stringResource(R.string.home_distribution), Modifier.padding(horizontal = 16.dp)) }
+        item { DistributionCard(summary, fmt, Modifier.padding(horizontal = 16.dp)) }
         item { SectionTitle(stringResource(R.string.home_ranking), Modifier.padding(horizontal = 16.dp)) }
         item { RankingCard(summary.ranking, fmt, Modifier.padding(horizontal = 16.dp)) }
         if (state.tips.isNotEmpty()) {
@@ -143,6 +148,19 @@ private fun ApplianceRow(item: HouseholdItem, fmt: Formatters, onClick: () -> Un
         trailingContent = { Text(stringResource(R.string.home_share_pct, fmt.percent(item.sharePct))) },
         modifier = Modifier.clickable(onClick = onClick).semantics(mergeDescendants = true) {},
     )
+}
+
+/** Gráfico circular con el reparto del consumo anual (kWh) entre aparatos. */
+@Composable
+private fun DistributionCard(summary: HouseholdSummary, fmt: Formatters, modifier: Modifier) {
+    val resources = LocalResources.current
+    ContentCard(modifier.testTag(TestTags.PIE_CHART)) {
+        PieChart(
+            entries = summary.items.map { ChartEntry(it.appliance.name, it.annualKwh, fmt.kwh(it.annualKwh)) },
+            othersLabel = stringResource(R.string.home_others),
+            percentFormatter = { resources.getString(R.string.home_share_pct, fmt.percent(it)) },
+        )
+    }
 }
 
 @Composable

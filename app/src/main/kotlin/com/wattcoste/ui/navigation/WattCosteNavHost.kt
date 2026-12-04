@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
@@ -24,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.wattcoste.R
+import com.wattcoste.ui.compare.CompareRoute as CompareScreenRoute
 import com.wattcoste.ui.editor.EditorRoute as EditorScreenRoute
 import com.wattcoste.ui.home.HomeRoute as HomeScreenRoute
 import com.wattcoste.ui.result.ResultRoute as ResultScreenRoute
@@ -34,6 +36,7 @@ private data class TopLevelDestination(val route: Any, @StringRes val label: Int
 
 private val topLevelDestinations = listOf(
     TopLevelDestination(HomeRoute, R.string.nav_home, Icons.Outlined.Home),
+    TopLevelDestination(CompareRoute, R.string.nav_compare, Icons.Outlined.CompareArrows),
     TopLevelDestination(SettingsRoute, R.string.nav_settings, Icons.Outlined.Settings),
 )
 
@@ -99,6 +102,7 @@ fun WattCosteNavHost() {
                     onEdit = { navController.navigate(EditorRoute(it)) },
                 )
             }
+            composable<CompareRoute> { CompareScreenRoute() }
             composable<SettingsRoute> { SettingsScreenRoute() }
         }
     }

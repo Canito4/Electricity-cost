@@ -13,6 +13,9 @@ object TestTags {
     const val NAME_FIELD = "name_field"
     const val POWER_FIELD = "power_field"
     const val HOURS_FIELD = "hours_field"
+    const val ANNUAL_SAVING = "annual_saving"
+    const val PAYBACK = "payback"
+    const val PIE_CHART = "pie_chart"
 
     /** Etiqueta del botón de un preset. */
     fun preset(id: String) = "preset_$id"
