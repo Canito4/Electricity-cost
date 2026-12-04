@@ -18,12 +18,21 @@ import javax.inject.Inject
  * 5. [ApplyTaxesUseCase]: impuesto eléctrico e IVA.
  */
 class CalculateApplianceCostUseCase @Inject constructor(
-    private val dailyEnergy: CalculateDailyEnergyUseCase = CalculateDailyEnergyUseCase(),
-    private val periodEnergy: CalculatePeriodEnergyUseCase = CalculatePeriodEnergyUseCase(),
-    private val splitByTou: SplitEnergyByTouPeriodUseCase = SplitEnergyByTouPeriodUseCase(),
-    private val energyCost: CalculateEnergyCostUseCase = CalculateEnergyCostUseCase(),
-    private val applyTaxes: ApplyTaxesUseCase = ApplyTaxesUseCase()
+    private val dailyEnergy: CalculateDailyEnergyUseCase,
+    private val periodEnergy: CalculatePeriodEnergyUseCase,
+    private val splitByTou: SplitEnergyByTouPeriodUseCase,
+    private val energyCost: CalculateEnergyCostUseCase,
+    private val applyTaxes: ApplyTaxesUseCase = ApplyTaxesUseCase(),
 ) {
+    /** Constructor de conveniencia (tests y uso sin Hilt) con las implementaciones por defecto. */
+    constructor() : this(
+        CalculateDailyEnergyUseCase(),
+        CalculatePeriodEnergyUseCase(),
+        SplitEnergyByTouPeriodUseCase(),
+        CalculateEnergyCostUseCase(),
+        ApplyTaxesUseCase(),
+    )
+
     operator fun invoke(appliance: Appliance, settings: EnergySettings): ApplianceCostReport {
         val daily = dailyEnergy(appliance.consumption, appliance.standby)
         val energyByPeriod = periodEnergy(daily, appliance.consumption.daysPerWeek)
@@ -42,7 +51,7 @@ class CalculateApplianceCostUseCase @Inject constructor(
                 standbyCost = standbyCost,
                 electricityTax = taxed.electricityTax,
                 vat = taxed.vat,
-                totalCost = taxed.total
+                totalCost = taxed.total,
             )
         }
         return ApplianceCostReport(appliance, breakdowns, activeShares)

@@ -14,7 +14,7 @@ class ClassifyTouPeriodUseCaseTest {
     @ParameterizedTest(name = "laborable a las {0} h -> {1}")
     @CsvSource(
         "0, OFF_PEAK", "7, OFF_PEAK", "8, FLAT", "9, FLAT", "10, PEAK", "13, PEAK", "14, FLAT",
-        "17, FLAT", "18, PEAK", "21, PEAK", "22, FLAT", "23, FLAT"
+        "17, FLAT", "18, PEAK", "21, PEAK", "22, FLAT", "23, FLAT",
     )
     fun `horario de un dia laborable`(hour: Int, expected: TouPeriod) {
         assertThat(useCase(LocalDateTime.of(2026, 12, 2, hour, 30))).isEqualTo(expected)

@@ -14,7 +14,7 @@ class SplitEnergyByTouPeriodUseCaseTest {
     fun `porcentajes del usuario se convierten en fracciones`() {
         val shares = useCase.active(
             TouDistribution.Percentages(BigDecimal(20), BigDecimal(30), BigDecimal(50)),
-            usage(60, 7)
+            usage(60, 7),
         )
         assertDecimal(shares.peak, "0.2")
         assertDecimal(shares.flat, "0.3")

@@ -26,5 +26,5 @@ enum class ApplianceCategory(val isShiftable: Boolean) {
     ROUTER(isShiftable = false),
     LIGHTING(isShiftable = false),
     EV_CHARGER(isShiftable = true),
-    OTHER(isShiftable = false)
+    OTHER(isShiftable = false),
 }

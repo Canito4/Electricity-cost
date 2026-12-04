@@ -32,7 +32,7 @@ class FindCheapestWindowUseCase @Inject constructor() {
         return CheapestWindow(
             startHour = first,
             endHourExclusive = first + hours,
-            averagePrice = Decimals.divide(bestSum!!, BigDecimal(hours))
+            averagePrice = Decimals.divide(bestSum!!, BigDecimal(hours)),
         )
     }
 }

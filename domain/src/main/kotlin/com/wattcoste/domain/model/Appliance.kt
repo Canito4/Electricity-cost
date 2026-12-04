@@ -22,7 +22,7 @@ data class Appliance(
     val consumption: Consumption,
     val standby: StandbyUsage = StandbyUsage.NONE,
     val touDistribution: TouDistribution = TouDistribution.DEFAULT,
-    val purchasePrice: BigDecimal? = null
+    val purchasePrice: BigDecimal? = null,
 )
 
 /** Forma de indicar el consumo activo de un electrodoméstico. */
@@ -43,7 +43,7 @@ sealed interface Consumption {
         val powerW: BigDecimal,
         val usageMinutesPerDay: Int,
         override val daysPerWeek: Int,
-        val dutyCyclePct: BigDecimal = BigDecimal(100)
+        val dutyCyclePct: BigDecimal = BigDecimal(100),
     ) : Consumption
 
     /**
@@ -93,7 +93,7 @@ sealed interface TouDistribution {
         val DEFAULT: TouDistribution = Percentages(
             peakPct = BigDecimal("23.81"),
             flatPct = BigDecimal("23.81"),
-            offPeakPct = BigDecimal("52.38")
+            offPeakPct = BigDecimal("52.38"),
         )
     }
 }

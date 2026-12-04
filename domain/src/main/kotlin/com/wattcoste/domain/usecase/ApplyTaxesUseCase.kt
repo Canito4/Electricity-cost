@@ -21,7 +21,7 @@ class ApplyTaxesUseCase @Inject constructor() {
             base = energyCost,
             electricityTax = electricityTax,
             vat = vat,
-            total = subtotal + vat
+            total = subtotal + vat,
         )
     }
 }

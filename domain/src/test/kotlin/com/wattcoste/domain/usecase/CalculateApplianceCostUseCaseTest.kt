@@ -49,7 +49,7 @@ class CalculateApplianceCostUseCaseTest {
         val appliance = TestData.appliance(
             powerW = "100",
             minutes = 240,
-            standby = StandbyUsage(BigDecimal("0.5"), BigDecimal(20))
+            standby = StandbyUsage(BigDecimal("0.5"), BigDecimal(20)),
         )
         val day = useCase(appliance, TestData.defaultSettings)[Period.DAY]
         assertDecimal(day.activeCost, "0.06") // 0,4 × 0,15
@@ -58,23 +58,23 @@ class CalculateApplianceCostUseCaseTest {
         assertDecimal(
             day.totalCost,
             (base * BigDecimal("1.0511269632") * BigDecimal("1.21")).toPlainString(),
-            scale = 10
+            scale = 10,
         )
         assertDecimal(day.activeCost + day.standbyCost + day.taxes, day.totalCost.toPlainString(), scale = 10)
     }
 
     @Test
     fun `con tarifa 2_0TD se aplica el precio de cada tramo`() {
-        val settings = EnergySettings(
+        val settings = EnergySettings.of(
             tariff = Tariff.TimeOfUse(BigDecimal("0.20"), BigDecimal("0.14"), BigDecimal("0.09")),
-            taxes = TaxConfig(BigDecimal.ZERO, BigDecimal.ZERO)
+            taxes = TaxConfig(BigDecimal.ZERO, BigDecimal.ZERO),
         )
         // Lavadora 2 kWh/día 100 % en valle -> 0,18 €; 100 % en punta -> 0,40 €.
         val offPeak = TestData.appliance(
-            distribution = TouDistribution.Percentages(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal(100))
+            distribution = TouDistribution.Percentages(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal(100)),
         )
         val peak = TestData.appliance(
-            distribution = TouDistribution.Percentages(BigDecimal(100), BigDecimal.ZERO, BigDecimal.ZERO)
+            distribution = TouDistribution.Percentages(BigDecimal(100), BigDecimal.ZERO, BigDecimal.ZERO),
         )
         assertDecimal(useCase(offPeak, settings)[Period.DAY].totalCost, "0.18")
         assertDecimal(useCase(peak, settings)[Period.DAY].totalCost, "0.40")
@@ -83,8 +83,8 @@ class CalculateApplianceCostUseCaseTest {
     @Test
     fun `cambiar la tarifa cambia el coste`() {
         val appliance = TestData.appliance()
-        val cheap = useCase(appliance, TestData.noTaxSettings.copy(tariff = Tariff.Simple(BigDecimal("0.10"))))
-        val expensive = useCase(appliance, TestData.noTaxSettings.copy(tariff = Tariff.Simple(BigDecimal("0.20"))))
+        val cheap = useCase(appliance, TestData.noTaxSettings.withTariff(Tariff.Simple(BigDecimal("0.10"))))
+        val expensive = useCase(appliance, TestData.noTaxSettings.withTariff(Tariff.Simple(BigDecimal("0.20"))))
         assertDecimal(cheap[Period.DAY].totalCost, "0.20")
         assertDecimal(expensive[Period.DAY].totalCost, "0.40")
     }

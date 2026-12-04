@@ -15,12 +15,15 @@ import java.math.RoundingMode
 /** Datos y utilidades compartidas por los tests del dominio. */
 object TestData {
     /** Ajustes del enunciado: 0,15 €/kWh con IE e IVA por defecto. */
-    val defaultSettings = EnergySettings(tariff = Tariff.Simple(BigDecimal("0.15")), taxes = TaxConfig())
+    val defaultSettings = EnergySettings.of(
+        tariff = Tariff.Simple(BigDecimal("0.15")),
+        taxes = TaxConfig(),
+    )
 
     /** Ajustes sin impuestos, para comprobar solo la parte de energía. */
-    val noTaxSettings = EnergySettings(
+    val noTaxSettings = EnergySettings.of(
         tariff = Tariff.Simple(BigDecimal("0.15")),
-        taxes = TaxConfig(BigDecimal.ZERO, BigDecimal.ZERO)
+        taxes = TaxConfig(BigDecimal.ZERO, BigDecimal.ZERO),
     )
 
     /** Aparato sencillo por potencia. */
@@ -33,20 +36,20 @@ object TestData {
         distribution: TouDistribution = TouDistribution.DEFAULT,
         category: ApplianceCategory = ApplianceCategory.OTHER,
         price: String? = null,
-        name: String = "Test"
+        name: String = "Test",
     ) = Appliance(
         name = name,
         category = category,
         consumption = Consumption.ByPower(BigDecimal(powerW), minutes, days, BigDecimal(duty)),
         standby = standby,
         touDistribution = distribution,
-        purchasePrice = price?.let(::BigDecimal)
+        purchasePrice = price?.let(::BigDecimal),
     )
 }
 
 /** Compara dos decimales tras redondear [actual] a [scale] decimales (HALF_UP). */
 fun assertDecimal(actual: BigDecimal, expected: String, scale: Int = 4) {
     assertThat(
-        actual.setScale(scale, RoundingMode.HALF_UP)
+        actual.setScale(scale, RoundingMode.HALF_UP),
     ).isEqualTo(BigDecimal(expected).setScale(scale, RoundingMode.HALF_UP))
 }

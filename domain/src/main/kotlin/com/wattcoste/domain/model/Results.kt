@@ -44,7 +44,7 @@ data class TaxedAmount(
     val base: BigDecimal,
     val electricityTax: BigDecimal,
     val vat: BigDecimal,
-    val total: BigDecimal
+    val total: BigDecimal,
 ) {
     /** Suma de todos los impuestos. */
     val taxes: BigDecimal get() = electricityTax + vat
@@ -70,7 +70,7 @@ data class CostBreakdown(
     val standbyCost: BigDecimal,
     val electricityTax: BigDecimal,
     val vat: BigDecimal,
-    val totalCost: BigDecimal
+    val totalCost: BigDecimal,
 ) {
     val totalKwh: BigDecimal get() = activeKwh + standbyKwh
 
@@ -88,7 +88,7 @@ data class CostBreakdown(
 data class ApplianceCostReport(
     val appliance: Appliance,
     val breakdowns: Map<Period, CostBreakdown>,
-    val activeShares: TouShares
+    val activeShares: TouShares,
 ) {
     /** Atajo al desglose de un periodo concreto. */
     operator fun get(period: Period): CostBreakdown = breakdowns.getValue(period)

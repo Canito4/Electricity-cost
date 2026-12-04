@@ -36,7 +36,7 @@ class ValidateApplianceInputUseCase @Inject constructor() {
             field: Field,
             text: String,
             required: Boolean = true,
-            check: (BigDecimal) -> ValidationError? = { null }
+            check: (BigDecimal) -> ValidationError? = { null },
         ): BigDecimal? {
             if (text.isBlank()) {
                 if (required) errors[field] = ValidationError.REQUIRED
@@ -178,8 +178,8 @@ class ValidateApplianceInputUseCase @Inject constructor() {
                 consumption = consumption,
                 standby = StandbyUsage(standbyW, standbyHours),
                 touDistribution = distribution,
-                purchasePrice = purchasePrice
-            )
+                purchasePrice = purchasePrice,
+            ),
         )
     }
 

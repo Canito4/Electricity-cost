@@ -26,7 +26,7 @@ data class ApplianceForm(
     val flatPct: String = "23.81",
     val offPeakPct: String = "52.38",
     val startHour: String = "",
-    val purchasePrice: String = ""
+    val purchasePrice: String = "",
 ) {
     /** Cómo se introduce el consumo activo. */
     enum class InputMode { POWER, ENERGY_LABEL }
@@ -50,7 +50,7 @@ data class ApplianceForm(
         STANDBY_HOURS,
         TOU_PERCENTAGES,
         START_HOUR,
-        PURCHASE_PRICE
+        PURCHASE_PRICE,
     }
 }
 
@@ -87,7 +87,7 @@ enum class ValidationError {
     HOUR_OF_DAY_OUT_OF_RANGE,
 
     /** Se esperaba un número entero. */
-    NOT_AN_INTEGER
+    NOT_AN_INTEGER,
 }
 
 /** Resultado de validar un [ApplianceForm]. */
@@ -97,4 +97,39 @@ sealed interface ApplianceValidation {
 
     /** Hay errores; como mucho uno por campo. */
     data class Invalid(val errors: Map<ApplianceForm.Field, ValidationError>) : ApplianceValidation
+}
+
+/**
+ * Convierte un aparato guardado en formulario para editarlo.
+ * Los decimales se escriben con punto; la UI puede cambiarlo por el separador de su idioma.
+ */
+fun Appliance.toForm(): ApplianceForm {
+    val byPower = consumption as? Consumption.ByPower
+    val label = consumption as? Consumption.ByEnergyLabel
+    val percentages = touDistribution as? TouDistribution.Percentages
+    val start = touDistribution as? TouDistribution.StartHour
+    val defaults = ApplianceForm()
+    fun java.math.BigDecimal.text() = stripTrailingZeros().toPlainString()
+    return ApplianceForm(
+        id = id,
+        name = name,
+        category = category,
+        presetId = presetId,
+        inputMode = if (label != null) ApplianceForm.InputMode.ENERGY_LABEL else ApplianceForm.InputMode.POWER,
+        power = byPower?.powerW?.text() ?: "",
+        powerUnit = ApplianceForm.PowerUnit.WATTS,
+        annualKwh = label?.annualKwh?.text() ?: "",
+        hours = byPower?.let { (it.usageMinutesPerDay / 60).toString() } ?: "",
+        minutes = byPower?.let { (it.usageMinutesPerDay % 60).toString() } ?: "0",
+        daysPerWeek = consumption.daysPerWeek.toString(),
+        dutyCyclePct = byPower?.dutyCyclePct?.text() ?: "100",
+        standbyW = standby.powerW.text(),
+        standbyHours = standby.hoursPerDay.text(),
+        touMode = if (start != null) ApplianceForm.TouMode.START_HOUR else ApplianceForm.TouMode.PERCENTAGES,
+        peakPct = percentages?.peakPct?.text() ?: defaults.peakPct,
+        flatPct = percentages?.flatPct?.text() ?: defaults.flatPct,
+        offPeakPct = percentages?.offPeakPct?.text() ?: defaults.offPeakPct,
+        startHour = start?.hour?.toString() ?: "",
+        purchasePrice = purchasePrice?.text() ?: "",
+    )
 }

@@ -14,9 +14,9 @@ import org.junit.jupiter.api.Test
 class CompareScenariosUseCaseTest {
     private val useCase = CompareScenariosUseCase(CalculateApplianceCostUseCase())
 
-    private val touNoTax = EnergySettings(
+    private val touNoTax = EnergySettings.of(
         tariff = Tariff.TimeOfUse(BigDecimal("0.20"), BigDecimal("0.14"), BigDecimal("0.09")),
-        taxes = TaxConfig(BigDecimal.ZERO, BigDecimal.ZERO)
+        taxes = TaxConfig(BigDecimal.ZERO, BigDecimal.ZERO),
     )
 
     @Test
@@ -28,8 +28,8 @@ class CompareScenariosUseCaseTest {
                 duty = "50",
                 minutes = 60,
                 days = 4,
-                distribution = TouDistribution.Percentages(BigDecimal(100), BigDecimal.ZERO, BigDecimal.ZERO)
-            )
+                distribution = TouDistribution.Percentages(BigDecimal(100), BigDecimal.ZERO, BigDecimal.ZERO),
+            ),
         )
         val cold = Scenario(
             "30 °C valle",
@@ -38,8 +38,8 @@ class CompareScenariosUseCaseTest {
                 duty = "30",
                 minutes = 60,
                 days = 4,
-                distribution = TouDistribution.Percentages(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal(100))
-            )
+                distribution = TouDistribution.Percentages(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal(100)),
+            ),
         )
         val result = useCase(listOf(hot, cold), touNoTax)
 

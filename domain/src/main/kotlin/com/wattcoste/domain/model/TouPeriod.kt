@@ -10,5 +10,5 @@ package com.wattcoste.domain.model
 enum class TouPeriod {
     PEAK,
     FLAT,
-    OFF_PEAK
+    OFF_PEAK,
 }

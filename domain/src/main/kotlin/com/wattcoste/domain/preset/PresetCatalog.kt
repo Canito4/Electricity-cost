@@ -45,7 +45,7 @@ object PresetCatalog {
             minutes = 90,
             days = 4,
             sbW = "1",
-            sbH = "22.5"
+            sbH = "22.5",
         ),
         preset("dryer", DRYER, w = "2500", duty = "70", minutes = 90, days = 3, sbW = "1", sbH = "22.5"),
         preset("dishwasher", DISHWASHER, w = "1800", duty = "50", minutes = 120, days = 5, sbW = "1", sbH = "22"),
@@ -63,7 +63,7 @@ object PresetCatalog {
             minutes = 15,
             days = 7,
             sbW = "1",
-            sbH = "23.7"
+            sbH = "23.7",
         ),
         // Ocio y oficina.
         preset("tv", TV, w = "100", duty = "100", minutes = 4 * 60, days = 7, sbW = "0.5", sbH = "20"),
@@ -75,7 +75,7 @@ object PresetCatalog {
             minutes = 4 * 60,
             days = 5,
             sbW = "2",
-            sbH = "20"
+            sbH = "20",
         ),
         preset("laptop", COMPUTER, w = "50", duty = "100", minutes = 6 * 60, days = 5, sbW = "1", sbH = "18"),
         preset("game_console", TV, w = "150", duty = "100", minutes = 2 * 60, days = 7, sbW = "1", sbH = "22"),
@@ -89,7 +89,7 @@ object PresetCatalog {
             minutes = 6 * 60,
             days = 7,
             sbW = "2",
-            sbH = "18"
+            sbH = "18",
         ),
         preset("electric_heater", HEATER, w = "1500", duty = "70", minutes = 5 * 60, days = 7),
         preset("water_heater", WATER_HEATER, w = "1500", duty = "100", minutes = 3 * 60, days = 7),
@@ -99,7 +99,7 @@ object PresetCatalog {
         preset("vacuum_cleaner", OTHER, w = "800", duty = "100", minutes = 30, days = 3),
         preset("led_bulb", LIGHTING, w = "9", duty = "100", minutes = 5 * 60, days = 7),
         // Coche eléctrico: carga a 16 A (3,7 kW) unas 3 h, 5 días a la semana.
-        preset("ev_charger", EV_CHARGER, w = "3700", duty = "100", minutes = 3 * 60, days = 5)
+        preset("ev_charger", EV_CHARGER, w = "3700", duty = "100", minutes = 3 * 60, days = 5),
     )
 
     /** Busca un preset por id; `null` si no existe. */
@@ -116,7 +116,7 @@ object PresetCatalog {
         minutes: Int,
         days: Int,
         sbW: String = "0",
-        sbH: String = "0"
+        sbH: String = "0",
     ) = AppliancePreset(
         id = id,
         category = category,
@@ -125,6 +125,6 @@ object PresetCatalog {
         usageMinutesPerDay = minutes,
         daysPerWeek = days,
         standbyW = BigDecimal(sbW),
-        standbyHoursPerDay = BigDecimal(sbH)
+        standbyHoursPerDay = BigDecimal(sbH),
     )
 }

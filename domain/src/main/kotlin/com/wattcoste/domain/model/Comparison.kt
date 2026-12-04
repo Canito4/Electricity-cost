@@ -43,7 +43,7 @@ data class ModelComparison(
     val newReport: ApplianceCostReport,
     val annualSaving: BigDecimal,
     val purchasePrice: BigDecimal?,
-    val paybackYears: BigDecimal?
+    val paybackYears: BigDecimal?,
 )
 
 /**
@@ -73,7 +73,7 @@ data class HouseholdSummary(
     val totalMonthlyCost: BigDecimal,
     val totalAnnualCost: BigDecimal,
     val totalAnnualKwh: BigDecimal,
-    val annualCo2Kg: BigDecimal
+    val annualCo2Kg: BigDecimal,
 )
 
 /** Precio de la energía en una hora concreta (PVPC). [hour] va de 0 a 23. */

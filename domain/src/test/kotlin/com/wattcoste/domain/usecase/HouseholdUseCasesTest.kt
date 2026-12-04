@@ -92,7 +92,7 @@ class GenerateSavingTipsUseCaseTest {
         val standbyHeavy = TestData.appliance(
             powerW = "10",
             standby = StandbyUsage(BigDecimal(5), BigDecimal(23)),
-            name = "TV"
+            name = "TV",
         )
         val big = TestData.appliance(powerW = "3000", name = "Horno")
         val settings = TestData.defaultSettings
@@ -104,13 +104,13 @@ class GenerateSavingTipsUseCaseTest {
 
     @Test
     fun `sugiere mover a valle con tarifa 2_0TD`() {
-        val settings = TestData.noTaxSettings.copy(
-            tariff = Tariff.TimeOfUse(BigDecimal("0.20"), BigDecimal("0.14"), BigDecimal("0.09"))
+        val settings = TestData.noTaxSettings.withTariff(
+            Tariff.TimeOfUse(BigDecimal("0.20"), BigDecimal("0.14"), BigDecimal("0.09")),
         )
         val washer = TestData.appliance(
             powerW = "1000",
             category = ApplianceCategory.WASHING_MACHINE,
-            distribution = TouDistribution.Percentages(BigDecimal(100), BigDecimal.ZERO, BigDecimal.ZERO)
+            distribution = TouDistribution.Percentages(BigDecimal(100), BigDecimal.ZERO, BigDecimal.ZERO),
         )
         val tips = useCase(summaryUseCase(listOf(washer), settings), settings)
         val shift = tips.filterIsInstance<SavingTip.ShiftToOffPeak>().single()
@@ -132,7 +132,7 @@ class GenerateSavingTipsUseCaseTest {
             category = ApplianceCategory.FRIDGE,
             powerW = "200",
             minutes = 1440,
-            duty = "50"
+            duty = "50",
         )
         val tips = useCase(summaryUseCase(listOf(ac, fridge), TestData.defaultSettings), TestData.defaultSettings)
         assertThat(tips.filterIsInstance<SavingTip.AdjustThermostat>()).hasSize(1)

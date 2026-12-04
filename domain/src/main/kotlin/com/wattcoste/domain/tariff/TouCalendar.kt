@@ -27,7 +27,7 @@ object TouCalendar {
         MonthDay.of(11, 1), // Todos los Santos
         MonthDay.of(12, 6), // Día de la Constitución
         MonthDay.of(12, 8), // Inmaculada Concepción
-        MonthDay.of(12, 25) // Navidad
+        MonthDay.of(12, 25), // Navidad
     )
 
     /** Horas (inicio incluido) que son punta en un día laborable. */
@@ -40,7 +40,7 @@ object TouCalendar {
     val WEEKLY_HOURS: Map<TouPeriod, Int> = mapOf(
         TouPeriod.PEAK to 40,
         TouPeriod.FLAT to 40,
-        TouPeriod.OFF_PEAK to 88
+        TouPeriod.OFF_PEAK to 88,
     )
 
     /** `true` si [date] es sábado, domingo o festivo nacional. */

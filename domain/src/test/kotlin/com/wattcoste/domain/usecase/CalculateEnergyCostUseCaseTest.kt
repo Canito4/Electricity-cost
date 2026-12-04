@@ -15,7 +15,7 @@ class CalculateEnergyCostUseCaseTest {
         val cost =
             useCase(
                 mapOf(TouPeriod.PEAK to BigDecimal(1), TouPeriod.OFF_PEAK to BigDecimal(1)),
-                Tariff.Simple(BigDecimal("0.15"))
+                Tariff.Simple(BigDecimal("0.15")),
             )
         assertDecimal(cost, "0.30")
     }
@@ -27,9 +27,9 @@ class CalculateEnergyCostUseCaseTest {
             mapOf(
                 TouPeriod.PEAK to BigDecimal(1),
                 TouPeriod.FLAT to BigDecimal(2),
-                TouPeriod.OFF_PEAK to BigDecimal(3)
+                TouPeriod.OFF_PEAK to BigDecimal(3),
             ),
-            tou
+            tou,
         )
         assertDecimal(cost, "0.75")
     }

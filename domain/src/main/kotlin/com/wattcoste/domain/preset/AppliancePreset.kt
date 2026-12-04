@@ -29,7 +29,7 @@ data class AppliancePreset(
     val usageMinutesPerDay: Int,
     val daysPerWeek: Int,
     val standbyW: BigDecimal = BigDecimal.ZERO,
-    val standbyHoursPerDay: BigDecimal = BigDecimal.ZERO
+    val standbyHoursPerDay: BigDecimal = BigDecimal.ZERO,
 ) {
     /** Crea un [Appliance] listo para calcular, con el nombre ya traducido por la UI. */
     fun toAppliance(name: String): Appliance = Appliance(
@@ -37,7 +37,7 @@ data class AppliancePreset(
         category = category,
         presetId = id,
         consumption = Consumption.ByPower(powerW, usageMinutesPerDay, daysPerWeek, dutyCyclePct),
-        standby = StandbyUsage(standbyW, standbyHoursPerDay)
+        standby = StandbyUsage(standbyW, standbyHoursPerDay),
     )
 
     /** Rellena un formulario con los valores del preset (horas y minutos separados). */
@@ -53,6 +53,6 @@ data class AppliancePreset(
         daysPerWeek = daysPerWeek.toString(),
         dutyCyclePct = dutyCyclePct.toPlainString(),
         standbyW = standbyW.toPlainString(),
-        standbyHours = standbyHoursPerDay.toPlainString()
+        standbyHours = standbyHoursPerDay.toPlainString(),
     )
 }

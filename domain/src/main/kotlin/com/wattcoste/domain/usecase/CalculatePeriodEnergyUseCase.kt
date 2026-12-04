@@ -24,13 +24,13 @@ class CalculatePeriodEnergyUseCase @Inject constructor() {
     operator fun invoke(daily: DailyEnergy, daysPerWeek: Int): Map<Period, EnergyAmount> {
         val week = EnergyAmount(
             activeKwh = daily.activeKwh * BigDecimal(daysPerWeek),
-            standbyKwh = daily.standbyKwh * DAYS_PER_WEEK
+            standbyKwh = daily.standbyKwh * DAYS_PER_WEEK,
         )
         return mapOf(
             Period.DAY to EnergyAmount(daily.activeKwh, daily.standbyKwh),
             Period.WEEK to week,
             Period.MONTH to week.map { Decimals.divide(it * WEEKS_PER_YEAR, MONTHS_PER_YEAR) },
-            Period.YEAR to week.map { it * WEEKS_PER_YEAR }
+            Period.YEAR to week.map { it * WEEKS_PER_YEAR },
         )
     }
 

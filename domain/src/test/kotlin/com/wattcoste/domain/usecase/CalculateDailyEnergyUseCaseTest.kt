@@ -34,7 +34,7 @@ class CalculateDailyEnergyUseCaseTest {
         // 2 W × 20 h = 0,04 kWh.
         val result = useCase(
             Consumption.ByPower(BigDecimal(100), 0, 7),
-            StandbyUsage(BigDecimal(2), BigDecimal(20))
+            StandbyUsage(BigDecimal(2), BigDecimal(20)),
         )
         assertDecimal(result.activeKwh, "0")
         assertDecimal(result.standbyKwh, "0.04")

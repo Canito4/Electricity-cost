@@ -18,7 +18,7 @@ class ValidateApplianceInputUseCaseTest {
             power = "2,2",
             powerUnit = ApplianceForm.PowerUnit.KILOWATTS,
             hours = "1",
-            minutes = "30"
+            minutes = "30",
         )
 
     private fun errorsOf(form: ApplianceForm) = (useCase(form) as ApplianceValidation.Invalid).errors
@@ -54,7 +54,7 @@ class ValidateApplianceInputUseCaseTest {
     fun `horas por dia no pueden superar 24`() {
         assertThat(errorsOf(valid.copy(hours = "25"))).containsEntry(Field.HOURS, ValidationError.HOURS_OUT_OF_RANGE)
         assertThat(
-            errorsOf(valid.copy(hours = "24", minutes = "10"))
+            errorsOf(valid.copy(hours = "24", minutes = "10")),
         ).containsEntry(Field.HOURS, ValidationError.HOURS_OUT_OF_RANGE)
         assertThat(useCase(valid.copy(hours = "24", minutes = "0"))).isInstanceOf(ApplianceValidation.Valid::class.java)
     }
@@ -62,27 +62,27 @@ class ValidateApplianceInputUseCaseTest {
     @Test
     fun `minutos dias y ciclo fuera de rango`() {
         assertThat(
-            errorsOf(valid.copy(minutes = "75"))
+            errorsOf(valid.copy(minutes = "75")),
         ).containsEntry(Field.MINUTES, ValidationError.MINUTES_OUT_OF_RANGE)
         assertThat(
-            errorsOf(valid.copy(daysPerWeek = "8"))
+            errorsOf(valid.copy(daysPerWeek = "8")),
         ).containsEntry(Field.DAYS_PER_WEEK, ValidationError.DAYS_OUT_OF_RANGE)
         assertThat(
-            errorsOf(valid.copy(daysPerWeek = "0"))
+            errorsOf(valid.copy(daysPerWeek = "0")),
         ).containsEntry(Field.DAYS_PER_WEEK, ValidationError.DAYS_OUT_OF_RANGE)
         assertThat(
-            errorsOf(valid.copy(dutyCyclePct = "120"))
+            errorsOf(valid.copy(dutyCyclePct = "120")),
         ).containsEntry(Field.DUTY_CYCLE, ValidationError.PERCENT_OUT_OF_RANGE)
     }
 
     @Test
     fun `standby opcional pero no negativo`() {
         assertThat(
-            useCase(valid.copy(standbyW = "", standbyHours = ""))
+            useCase(valid.copy(standbyW = "", standbyHours = "")),
         ).isInstanceOf(ApplianceValidation.Valid::class.java)
         assertThat(errorsOf(valid.copy(standbyW = "-1"))).containsEntry(Field.STANDBY_W, ValidationError.NEGATIVE)
         assertThat(
-            errorsOf(valid.copy(standbyHours = "30"))
+            errorsOf(valid.copy(standbyHours = "30")),
         ).containsEntry(Field.STANDBY_HOURS, ValidationError.HOURS_OUT_OF_RANGE)
     }
 
@@ -98,7 +98,7 @@ class ValidateApplianceInputUseCaseTest {
     fun `hora de inicio entre 0 y 23`() {
         val base = valid.copy(touMode = ApplianceForm.TouMode.START_HOUR)
         assertThat(
-            errorsOf(base.copy(startHour = "24"))
+            errorsOf(base.copy(startHour = "24")),
         ).containsEntry(Field.START_HOUR, ValidationError.HOUR_OF_DAY_OUT_OF_RANGE)
         assertThat(errorsOf(base.copy(startHour = ""))).containsEntry(Field.START_HOUR, ValidationError.REQUIRED)
         val ok = useCase(base.copy(startHour = "22")) as ApplianceValidation.Valid

@@ -4,7 +4,7 @@ App Android nativa que calcula cuánto cuesta la electricidad de cada electrodom
 y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctrico español
 (tarifa de acceso 2.0TD, PVPC).
 
-> **Estado:** fase 1 de 4 terminada (dominio y tests de cálculo). La app Android llega en las fases 2 a 4.
+> **Estado:** fases 1 y 2 de 4 terminadas: dominio, persistencia, calculadora y Mi hogar.
 
 > **Aviso:** los precios por defecto (0,15 €/kWh y los precios por tramo) son **de ejemplo** y
 > los consumos de los presets son **estimaciones**. Ajústalos con los datos de tu factura y de tus aparatos.
@@ -32,7 +32,8 @@ y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctri
 | Resumen del hogar, ranking, CO₂ y consejos de ahorro | Dominio ✔ |
 | Franja más barata del PVPC | Dominio ✔ (descarga en fase 4) |
 | Validación de entradas | Dominio ✔ |
-| Interfaz Compose, persistencia, gráficos, exportar/importar, i18n | Fases 2-4 |
+| Persistencia (Room + DataStore), calculadora, resultado, Mi hogar y ajustes | App ✔ |
+| Comparador, gráficos, PVPC, exportar/importar, catalán | Fases 3-4 |
 
 ## Arquitectura
 
@@ -41,12 +42,12 @@ hacia dentro: `:app` → `:data` → `:domain`.
 
 ```text
 ┌──────────────────────────────┐
-│ :app   (Jetpack Compose, MVVM, Hilt)   ← fases 2-4
+│ :app   (Jetpack Compose, MVVM, Hilt)   ← fase 2 ✔
 │   ui/home, ui/editor, ui/result, ui/compare, ui/settings, ui/pvpc
 └──────────────┬───────────────┘
                │ usa casos de uso
 ┌──────────────▼───────────────┐
-│ :data  (Room, DataStore, Retrofit)     ← fases 2-4
+│ :data  (Room, DataStore, Retrofit)     ← fase 2 ✔
 │   implementa los repositorios del dominio
 └──────────────┬───────────────┘
                │ implementa interfaces
@@ -60,6 +61,30 @@ hacia dentro: `:app` → `:data` → `:domain`.
 │   util/       Decimals (BigDecimal)
 └──────────────────────────────┘
 ```
+
+### Módulo `:app`
+
+MVVM: cada pantalla tiene un `ViewModel` con Hilt que expone un `StateFlow` de estado inmutable y
+una función `@Composable` sin estado que lo pinta (fácil de previsualizar y probar).
+
+| Paquete | Contenido |
+| --- | --- |
+| `ui/home` | Mi hogar: totales, lista, ranking, CO₂ y consejos |
+| `ui/editor` | alta y edición con buscador de presets y validación en línea |
+| `ui/result` | coste por día, semana, mes y año con desglose |
+| `ui/settings` | tarifa simple o 2.0TD, impuestos y factor de CO₂ (se guardan al momento) |
+| `ui/navigation` | rutas tipadas y barra inferior |
+| `ui/format` | formato de moneda y números según el idioma |
+| `ui/components` | campos numéricos, tarjetas, iconos de categoría |
+
+Mi hogar y el resultado combinan el `Flow` de los aparatos con el de los ajustes; por eso, al
+cambiar la tarifa en Ajustes, todos los costes se recalculan al instante.
+
+### Módulo `:data`
+
+- **Room** (`WattCosteDatabase`): tablas `appliances` y `pvpc_prices`. Los `BigDecimal` se guardan como texto.
+- **DataStore** (`DataStoreSettingsRepository`): tarifa, impuestos y CO₂.
+- **Hilt** (`DataModule.kt`): proporciona base de datos, DataStore y repositorios.
 
 ### Módulo `:domain`
 
@@ -105,26 +130,36 @@ Ejemplo comprobado en los tests: 2000 W × 1 h × 100 % a 0,15 €/kWh = 2 kWh �
 
 ## Cómo compilar y ejecutar los tests
 
-Requisitos: JDK 17 o superior. El wrapper de Gradle descarga la versión correcta (Gradle 9.9.3).
+Requisitos: JDK 17 o superior y el Android SDK con la plataforma 37.1 (Android Studio lo instala solo).
+Indica la ruta del SDK con la variable `ANDROID_HOME` o con `sdk.dir` en `local.properties`.
+El wrapper descarga la versión correcta de Gradle (9.9.3).
 
 ```bash
-# Todos los tests unitarios
+# Todos los tests (dominio, datos y el test de UI con Robolectric). No hace falta emulador.
 ./gradlew test
 
-# Solo los tests del dominio
-./gradlew :domain:test
+# Compilar e instalar la app en un móvil o emulador conectado
+./gradlew :app:installDebug
 
-# Comprobar y corregir el formato (ktlint)
-./gradlew ktlintCheck
-./gradlew ktlintFormat
+# Formato (ktlint) y análisis estático (Android Lint)
+./gradlew ktlintCheck      # o ktlintFormat para corregir
+./gradlew :app:lintDebug
 ```
 
-Desde la fase 2 también hará falta el Android SDK (Android Studio lo instala); el SDK se indica
-con la variable `ANDROID_HOME` o con `sdk.dir` en `local.properties`.
+### Tests
+
+| Módulo | Qué se prueba | Herramientas |
+| --- | --- | --- |
+| `:domain` | todos los casos de uso de cálculo, calendario 2.0TD, presets y validación | JUnit 6 + Truth |
+| `:data` | guardado y lectura de aparatos (Room) y de ajustes (DataStore) | JUnit 4 + Robolectric |
+| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques | Compose UI Test + Hilt + Robolectric |
 
 ### Versiones principales
 
-Kotlin 2.5.0 · Gradle 9.9.3 · Android Gradle Plugin 9.5.3 · JUnit 6 (Jupiter) · Truth 1.4.5.
+Kotlin 2.4.21 · Gradle 9.9.3 · Android Gradle Plugin 9.5.3 · Compose BOM 2026.12.00 · Hilt 2.61 ·
+Room 2.8.5 · DataStore 1.3.0 · Navigation 2.10.2 · `minSdk` 26 · `targetSdk` 37.
+
+Kotlin se queda en 2.4 porque Hilt 2.61 aún no lee los metadatos de Kotlin 2.5.
 
 ## Decisiones de diseño
 
@@ -159,6 +194,6 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
 ## Hoja de ruta
 
 - [x] **Fase 1:** dominio y tests de cálculo.
-- [ ] **Fase 2:** Room, DataStore, Hilt, calculadora y Mi hogar.
+- [x] **Fase 2:** Room, DataStore, Hilt, calculadora y Mi hogar.
 - [ ] **Fase 3:** tarifas por tramos, comparador y gráficos.
 - [ ] **Fase 4:** PVPC, exportar/importar, compartir, catalán y accesibilidad.

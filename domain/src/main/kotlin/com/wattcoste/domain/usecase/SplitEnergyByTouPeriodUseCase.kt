@@ -27,7 +27,7 @@ class SplitEnergyByTouPeriodUseCase @Inject constructor() {
         is TouDistribution.Percentages -> TouShares(
             peak = Decimals.percentToFraction(distribution.peakPct),
             flat = Decimals.percentToFraction(distribution.flatPct),
-            offPeak = Decimals.percentToFraction(distribution.offPeakPct)
+            offPeak = Decimals.percentToFraction(distribution.offPeakPct),
         )
         is TouDistribution.StartHour -> {
             val minutes = when (consumption) {
@@ -45,7 +45,7 @@ class SplitEnergyByTouPeriodUseCase @Inject constructor() {
         return TouShares(
             peak = share(TouPeriod.PEAK),
             flat = share(TouPeriod.FLAT),
-            offPeak = share(TouPeriod.OFF_PEAK)
+            offPeak = share(TouPeriod.OFF_PEAK),
         )
     }
 
@@ -76,7 +76,7 @@ class SplitEnergyByTouPeriodUseCase @Inject constructor() {
         return TouShares(
             peak = workdayShare(TouPeriod.PEAK),
             flat = workdayShare(TouPeriod.FLAT),
-            offPeak = workdayShare(TouPeriod.OFF_PEAK) + weekendWeight
+            offPeak = workdayShare(TouPeriod.OFF_PEAK) + weekendWeight,
         )
     }
 

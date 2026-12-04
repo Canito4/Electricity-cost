@@ -16,7 +16,7 @@ import javax.inject.Inject
  */
 class CalculateHouseholdSummaryUseCase @Inject constructor(
     private val calculateCost: CalculateApplianceCostUseCase,
-    private val calculateCo2: CalculateCo2EmissionsUseCase
+    private val calculateCo2: CalculateCo2EmissionsUseCase,
 ) {
     operator fun invoke(appliances: List<Appliance>, settings: EnergySettings): HouseholdSummary {
         val reports = appliances.map { it to calculateCost(it, settings) }
@@ -37,7 +37,7 @@ class CalculateHouseholdSummaryUseCase @Inject constructor(
             totalMonthlyCost = items.map { it.monthlyCost }.sumDecimals(),
             totalAnnualCost = items.map { it.annualCost }.sumDecimals(),
             totalAnnualKwh = totalKwh,
-            annualCo2Kg = calculateCo2(totalKwh, settings.co2KgPerKwh)
+            annualCo2Kg = calculateCo2(totalKwh, settings.co2KgPerKwh),
         )
     }
 }
