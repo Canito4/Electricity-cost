@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -28,7 +29,9 @@ import com.wattcoste.R
 import com.wattcoste.ui.compare.CompareRoute as CompareScreenRoute
 import com.wattcoste.ui.editor.EditorRoute as EditorScreenRoute
 import com.wattcoste.ui.home.HomeRoute as HomeScreenRoute
+import com.wattcoste.ui.pvpc.PvpcRoute as PvpcScreenRoute
 import com.wattcoste.ui.result.ResultRoute as ResultScreenRoute
+import com.wattcoste.ui.settings.BackupSection
 import com.wattcoste.ui.settings.SettingsRoute as SettingsScreenRoute
 
 /** Pestaña de la barra inferior. */
@@ -37,6 +40,7 @@ private data class TopLevelDestination(val route: Any, @StringRes val label: Int
 private val topLevelDestinations = listOf(
     TopLevelDestination(HomeRoute, R.string.nav_home, Icons.Outlined.Home),
     TopLevelDestination(CompareRoute, R.string.nav_compare, Icons.Outlined.CompareArrows),
+    TopLevelDestination(PvpcRoute, R.string.nav_best_hour, Icons.Outlined.Schedule),
     TopLevelDestination(SettingsRoute, R.string.nav_settings, Icons.Outlined.Settings),
 )
 
@@ -103,7 +107,8 @@ fun WattCosteNavHost() {
                 )
             }
             composable<CompareRoute> { CompareScreenRoute() }
-            composable<SettingsRoute> { SettingsScreenRoute() }
+            composable<PvpcRoute> { PvpcScreenRoute() }
+            composable<SettingsRoute> { SettingsScreenRoute(extraContent = { BackupSection() }) }
         }
     }
 }

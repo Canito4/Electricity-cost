@@ -4,7 +4,7 @@
   Para añadir un idioma, copia este fichero a values-<código>/strings.xml y traduce los valores.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
-    <string name="app_name">WattCoste</string>
+    <string name="app_name" translatable="false">WattCoste</string>
 
     <!-- Navegación -->
     <string name="nav_home">Mi hogar</string>
@@ -17,7 +17,6 @@
     <string name="action_edit">Editar</string>
     <string name="action_delete">Eliminar</string>
     <string name="action_cancel">Cancelar</string>
-    <string name="action_share">Compartir</string>
 
     <!-- Avisos -->
     <string name="disclaimer_example_prices">Los precios por defecto son de ejemplo. Ajústalos con los de tu factura.</string>
@@ -54,8 +53,8 @@
     <string name="editor_mode_power">Por potencia</string>
     <string name="editor_mode_label">Por etiqueta energética</string>
     <string name="editor_power">Potencia</string>
-    <string name="editor_unit_w">W</string>
-    <string name="editor_unit_kw">kW</string>
+    <string name="editor_unit_w" translatable="false">W</string>
+    <string name="editor_unit_kw" translatable="false">kW</string>
     <string name="editor_annual_kwh">Consumo de la etiqueta (kWh/año)</string>
     <string name="editor_hours">Horas al día</string>
     <string name="editor_minutes">Minutos</string>
@@ -128,6 +127,41 @@
     <string name="compare_payback_never">No se amortiza (no hay ahorro)</string>
     <string name="compare_payback_no_price">Indica el precio de compra</string>
     <string name="home_others">Otros</string>
+
+    <!-- Mejor hora (PVPC) -->
+    <string name="pvpc_title">Mejor hora</string>
+    <string name="pvpc_refresh">Actualizar precios</string>
+    <string name="pvpc_no_data">No hay precios disponibles. Conéctate a internet para descargar el PVPC de hoy.</string>
+    <string name="pvpc_prices_for">Precios PVPC del %1$s</string>
+    <string name="pvpc_offline">Sin conexión: se muestran los últimos precios guardados (descargados el %1$s).</string>
+    <string name="pvpc_hours">Duración del uso: %1$d h</string>
+    <string name="pvpc_less_hours">Una hora menos</string>
+    <string name="pvpc_more_hours">Una hora más</string>
+    <string name="pvpc_best_window">Franja más barata</string>
+    <string name="pvpc_window">De %1$d:00 a %2$d:00</string>
+    <string name="pvpc_average_price">Precio medio</string>
+    <string name="pvpc_price_value">%1$s €/kWh</string>
+    <string name="pvpc_cost_per_use">Coste estimado por día de uso</string>
+    <string name="pvpc_hourly">Precio por hora</string>
+    <string name="pvpc_hour_label">%1$02d h</string>
+    <string name="pvpc_recommended">Recomendada</string>
+    <string name="pvpc_choose_appliance">Elegir un electrodoméstico (opcional)</string>
+    <string name="pvpc_no_appliance">Ninguno</string>
+    <string name="pvpc_disclaimer">Datos de la API pública de Red Eléctrica (apidatos.ree.es). El PVPC incluye peajes y cargos; el resto de la app usa los precios de Ajustes.</string>
+
+    <!-- Exportar, importar y compartir -->
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_export_json">Exportar todo (JSON)</string>
+    <string name="backup_export_csv">Exportar electrodomésticos (CSV)</string>
+    <string name="backup_import">Importar JSON o CSV</string>
+    <string name="backup_import_warning">Al importar se sustituyen todos los electrodomésticos guardados.</string>
+    <string name="backup_exported">Datos exportados</string>
+    <string name="backup_imported">%1$d electrodomésticos importados</string>
+    <string name="backup_error">No se ha podido leer el fichero: %1$s</string>
+    <string name="share_as_text">Compartir como texto</string>
+    <string name="share_as_image">Compartir como imagen</string>
+    <string name="share_chooser">Compartir resultado</string>
+    <string name="share_text">%1$s cuesta %2$s al año (%3$s kWh) y %4$s al mes. Calculado con WattCoste.</string>
 
     <!-- Ajustes -->
     <string name="settings_title">Tarifa e impuestos</string>

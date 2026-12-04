@@ -26,3 +26,7 @@ data object SettingsRoute
 /** Comparador de escenarios y modelos. */
 @Serializable
 data object CompareRoute
+
+/** Mejor hora según el PVPC del día. */
+@Serializable
+data object PvpcRoute

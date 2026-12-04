@@ -48,20 +48,20 @@ data class ChartEntry(val label: String, val value: BigDecimal, val formattedVal
 /**
  * Barras horizontales proporcionales al valor.
  *
- * @param highlightIndex índice de la barra a resaltar (la opción más barata), o -1.
+ * @param highlightIndices índices de las barras a resaltar (p. ej. la opción más barata).
  * @param highlightLabel texto que se añade a la barra resaltada (p. ej. "Más barato").
  */
 @Composable
 fun BarChart(
     entries: List<ChartEntry>,
     modifier: Modifier = Modifier,
-    highlightIndex: Int = -1,
+    highlightIndices: Set<Int> = emptySet(),
     highlightLabel: String = "",
 ) {
     val max = entries.maxOfOrNull { it.value }?.takeIf { it.signum() > 0 } ?: BigDecimal.ONE
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         entries.forEachIndexed { index, entry ->
-            val highlighted = index == highlightIndex
+            val highlighted = index in highlightIndices
             val barColor = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
             val fraction = entry.value.divide(max, MathContext.DECIMAL64).toFloat().coerceIn(0f, 1f)
             val description = buildString {

@@ -3,6 +3,7 @@ package com.wattcoste.ui.result
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -11,12 +12,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -24,10 +28,16 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -37,12 +47,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wattcoste.R
 import com.wattcoste.domain.model.ApplianceCostReport
 import com.wattcoste.domain.model.Period
+import com.wattcoste.share.ShareHelper
 import com.wattcoste.ui.components.ContentCard
 import com.wattcoste.ui.components.InfoNote
 import com.wattcoste.ui.components.LabelValueRow
 import com.wattcoste.ui.components.TestTags
 import com.wattcoste.ui.editor.SegmentedChoice
 import com.wattcoste.ui.format.rememberFormatters
+import kotlinx.coroutines.launch
 
 /** Resultado detallado de un electrodoméstico. */
 @Composable
@@ -123,11 +135,28 @@ private fun ResultContent(report: ApplianceCostReport) {
     val fmt = rememberFormatters()
     var period by rememberSaveable { mutableStateOf(Period.YEAR) }
     val year = report[Period.YEAR]
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // Capa gráfica donde se "graba" la tarjeta del coste anual para poder compartirla como imagen.
+    val graphicsLayer = rememberGraphicsLayer()
+    val chooserTitle = stringResource(R.string.share_chooser)
+    val shareText = stringResource(
+        R.string.share_text,
+        report.appliance.name,
+        fmt.money(year.totalCost),
+        fmt.kwh(year.totalKwh),
+        fmt.money(report[Period.MONTH].totalCost),
+    )
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ContentCard {
+        ContentCard(
+            Modifier.drawWithContent {
+                graphicsLayer.record { this@drawWithContent.drawContent() }
+                drawLayer(graphicsLayer)
+            },
+        ) {
             Text(stringResource(R.string.result_annual_cost), style = MaterialTheme.typography.titleMedium)
             Text(
                 fmt.money(year.totalCost),
@@ -155,6 +184,26 @@ private fun ResultContent(report: ApplianceCostReport) {
             LabelValueRow(stringResource(R.string.result_standby), fmt.money(b.standbyCost))
             LabelValueRow(stringResource(R.string.result_taxes), fmt.money(b.taxes))
             LabelValueRow(stringResource(R.string.result_total), fmt.money(b.totalCost), emphasize = true)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = {
+                ShareHelper.shareText(context, shareText, chooserTitle)
+            }, modifier = Modifier.weight(1f)) {
+                Icon(Icons.Outlined.Share, contentDescription = null)
+                Text(stringResource(R.string.share_as_text), Modifier.padding(start = 4.dp))
+            }
+            OutlinedButton(
+                onClick = {
+                    scope.launch {
+                        val bitmap = graphicsLayer.toImageBitmap().asAndroidBitmap()
+                        ShareHelper.shareImage(context, bitmap, chooserTitle)
+                    }
+                },
+                modifier = Modifier.weight(1f),
+            ) {
+                Icon(Icons.Outlined.Image, contentDescription = null)
+                Text(stringResource(R.string.share_as_image), Modifier.padding(start = 4.dp))
+            }
         }
         InfoNote(stringResource(R.string.disclaimer_example_prices))
     }

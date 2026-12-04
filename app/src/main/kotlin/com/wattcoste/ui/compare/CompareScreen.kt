@@ -133,7 +133,7 @@ private fun ScenarioResultCard(result: ScenarioComparison, fmt: Formatters) {
         SectionTitle(stringResource(R.string.compare_annual_cost))
         BarChart(
             entries = result.results.map { ChartEntry(it.scenario.label, it.annualCost, fmt.money(it.annualCost)) },
-            highlightIndex = result.cheapestIndex,
+            highlightIndices = setOf(result.cheapestIndex),
             highlightLabel = stringResource(R.string.compare_cheapest),
         )
         SectionTitle(stringResource(R.string.compare_table))
@@ -207,7 +207,7 @@ private fun ModelResultCard(result: ModelComparison, fmt: Formatters) {
                 ChartEntry(oldLabel, oldCost, fmt.money(oldCost)),
                 ChartEntry(newLabel, newCost, fmt.money(newCost)),
             ),
-            highlightIndex = if (newCost <= oldCost) 1 else 0,
+            highlightIndices = setOf(if (newCost <= oldCost) 1 else 0),
             highlightLabel = stringResource(R.string.compare_cheapest),
         )
         LabelValueRow(

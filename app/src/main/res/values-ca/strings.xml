@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la interfície en català. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ca">
+    <!-- Navegació -->
+    <string name="nav_home">La meva llar</string>
+    <string name="nav_compare">Comparador</string>
+    <string name="nav_best_hour">Millor hora</string>
+    <string name="nav_settings">Configuració</string>
+    <string name="action_back">Tornar</string>
+    <string name="action_add">Afegir electrodomèstic</string>
+    <string name="action_save">Desar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_cancel">Cancel·lar</string>
+
+    <!-- Avisos -->
+    <string name="disclaimer_example_prices">Els preus per defecte són d\'exemple. Ajusta\'ls amb els de la teva factura.</string>
+    <string name="disclaimer_presets">Els valors dels presets són estimacions orientatives. Els pots canviar tots.</string>
+
+    <!-- La meva llar -->
+    <string name="home_title">La meva llar</string>
+    <string name="home_empty">Encara no has afegit cap electrodomèstic. Prem + per començar.</string>
+    <string name="home_total_month">Total al mes</string>
+    <string name="home_total_year">Total a l\'any</string>
+    <string name="home_total_kwh_year">%1$s kWh a l\'any</string>
+    <string name="home_co2_year">%1$s kg de CO₂ a l\'any (estimat)</string>
+    <string name="home_appliances">Electrodomèstics</string>
+    <string name="home_ranking">Els que més gasten</string>
+    <string name="home_distribution">Repartiment del consum</string>
+    <string name="home_tips">Consells d\'estalvi</string>
+    <string name="home_item_costs">%1$s/mes · %2$s/any</string>
+    <string name="home_share_pct">%1$s %%</string>
+    <string name="home_others">Altres</string>
+
+    <!-- Consells -->
+    <string name="tip_reduce_standby">%1$s gasta %2$s a l\'any en standby. Desendolla\'l o fes servir una regleta amb interruptor.</string>
+    <string name="tip_shift_off_peak">Fer servir %1$s en hores vall t\'estalviaria uns %2$s a l\'any.</string>
+    <string name="tip_top_consumer">%1$s suposa el %2$s %% del consum de la teva llar. És el primer que convé revisar.</string>
+    <string name="tip_thermostat">%1$s: cada grau menys a l\'hivern (o més a l\'estiu) redueix força el consum.</string>
+    <string name="tip_efficient_model">%1$s consumeix %2$s kWh a l\'any. Un model d\'alta eficiència podria gastar molt menys; prova-ho al comparador.</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Nou electrodomèstic</string>
+    <string name="editor_title_edit">Editar electrodomèstic</string>
+    <string name="editor_presets">Tria un preset</string>
+    <string name="editor_search_presets">Cercar preset</string>
+    <string name="editor_name">Nom</string>
+    <string name="editor_category">Categoria</string>
+    <string name="editor_mode_power">Per potència</string>
+    <string name="editor_mode_label">Per etiqueta energètica</string>
+    <string name="editor_power">Potència</string>
+    <string name="editor_annual_kwh">Consum de l\'etiqueta (kWh/any)</string>
+    <string name="editor_hours">Hores al dia</string>
+    <string name="editor_minutes">Minuts</string>
+    <string name="editor_days">Dies per setmana</string>
+    <string name="editor_duty">Cicle de treball (%)</string>
+    <string name="editor_duty_help">Part del temps en què funciona a plena potència. Una nevera ronda el 35 %.</string>
+    <string name="editor_standby_section">Standby (opcional)</string>
+    <string name="editor_standby_w">Consum en standby (W)</string>
+    <string name="editor_standby_hours">Hores en standby al dia</string>
+    <string name="editor_tou_section">Horari d\'ús (tarifa 2.0TD)</string>
+    <string name="editor_tou_percent">Percentatges</string>
+    <string name="editor_tou_start">Hora d\'inici</string>
+    <string name="editor_peak_pct">Punta (%)</string>
+    <string name="editor_flat_pct">Pla (%)</string>
+    <string name="editor_off_peak_pct">Vall (%)</string>
+    <string name="editor_start_hour">Hora d\'inici (0–23)</string>
+    <string name="editor_purchase_price">Preu de compra (€, opcional)</string>
+
+    <!-- Errors de validació -->
+    <string name="error_required">Aquest camp és obligatori</string>
+    <string name="error_not_a_number">Escriu un número vàlid</string>
+    <string name="error_negative">No pot ser negatiu</string>
+    <string name="error_not_positive">Ha de ser més gran que zero</string>
+    <string name="error_hours_range">Ha d\'estar entre 0 i 24 hores al dia</string>
+    <string name="error_minutes_range">Els minuts van de 0 a 59</string>
+    <string name="error_days_range">Ha d\'estar entre 1 i 7 dies</string>
+    <string name="error_percent_range">Ha d\'estar entre 0 i 100 %</string>
+    <string name="error_percent_sum">Els tres percentatges han de sumar 100 %</string>
+    <string name="error_hour_of_day">L\'hora va de 0 a 23</string>
+    <string name="error_integer">Escriu un nombre enter</string>
+
+    <!-- Resultat -->
+    <string name="result_title">Resultat</string>
+    <string name="result_day">Dia</string>
+    <string name="result_week">Setmana</string>
+    <string name="result_month">Mes</string>
+    <string name="result_year">Any</string>
+    <string name="result_kwh">Energia</string>
+    <string name="result_energy">Energia en ús</string>
+    <string name="result_standby">Standby</string>
+    <string name="result_taxes">Impostos (IE + IVA)</string>
+    <string name="result_total">Total</string>
+    <string name="result_annual_cost">Cost anual</string>
+    <string name="result_kwh_value">%1$s kWh</string>
+    <string name="result_not_found">Aquest electrodomèstic ja no existeix.</string>
+
+    <!-- Comparador -->
+    <string name="compare_title">Comparador</string>
+    <string name="compare_mode_scenarios">Escenaris d\'ús</string>
+    <string name="compare_mode_models">Vell contra nou</string>
+    <string name="compare_scenarios_help">Compara diferents maneres de fer servir el mateix aparell, per exemple la rentadora a 40 °C en punta contra 30 °C en vall.</string>
+    <string name="compare_models_help">Compara el teu aparell actual amb un de nou per veure quant estalviaries i en quants anys amortitzes la compra.</string>
+    <string name="compare_load_base">Partir d\'un aparell desat</string>
+    <string name="compare_load_saved">Copiar d\'un aparell desat</string>
+    <string name="compare_scenario_name">Nom de l\'escenari</string>
+    <string name="compare_add_scenario">Afegir escenari</string>
+    <string name="compare_remove_scenario">Treure escenari</string>
+    <string name="compare_annual_cost">Cost anual</string>
+    <string name="compare_cheapest">Més barat</string>
+    <string name="compare_table">Detall</string>
+    <string name="compare_col_option">Opció</string>
+    <string name="compare_col_kwh">kWh/any</string>
+    <string name="compare_col_cost">€/any</string>
+    <string name="compare_col_extra">Sobrecost</string>
+    <string name="compare_old_model">Model actual</string>
+    <string name="compare_new_model">Model nou</string>
+    <string name="compare_annual_saving">Estalvi anual</string>
+    <string name="compare_payback">Retorn de la inversió</string>
+    <string name="compare_years">%1$s anys</string>
+    <string name="compare_payback_never">No s\'amortitza (no hi ha estalvi)</string>
+    <string name="compare_payback_no_price">Indica el preu de compra</string>
+
+    <!-- Millor hora (PVPC) -->
+    <string name="pvpc_title">Millor hora</string>
+    <string name="pvpc_refresh">Actualitzar preus</string>
+    <string name="pvpc_no_data">No hi ha preus disponibles. Connecta\'t a internet per descarregar el PVPC d\'avui.</string>
+    <string name="pvpc_prices_for">Preus PVPC del %1$s</string>
+    <string name="pvpc_offline">Sense connexió: es mostren els últims preus desats (descarregats el %1$s).</string>
+    <string name="pvpc_hours">Durada de l\'ús: %1$d h</string>
+    <string name="pvpc_less_hours">Una hora menys</string>
+    <string name="pvpc_more_hours">Una hora més</string>
+    <string name="pvpc_best_window">Franja més barata</string>
+    <string name="pvpc_window">De %1$d:00 a %2$d:00</string>
+    <string name="pvpc_average_price">Preu mitjà</string>
+    <string name="pvpc_price_value">%1$s €/kWh</string>
+    <string name="pvpc_cost_per_use">Cost estimat per dia d\'ús</string>
+    <string name="pvpc_hourly">Preu per hora</string>
+    <string name="pvpc_hour_label">%1$02d h</string>
+    <string name="pvpc_recommended">Recomanada</string>
+    <string name="pvpc_choose_appliance">Triar un electrodomèstic (opcional)</string>
+    <string name="pvpc_no_appliance">Cap</string>
+    <string name="pvpc_disclaimer">Dades de l\'API pública de Red Eléctrica (apidatos.ree.es). El PVPC inclou peatges i càrrecs; la resta de l\'app fa servir els preus de Configuració.</string>
+
+    <!-- Exportar, importar i compartir -->
+    <string name="backup_title">Còpia de seguretat</string>
+    <string name="backup_export_json">Exportar-ho tot (JSON)</string>
+    <string name="backup_export_csv">Exportar electrodomèstics (CSV)</string>
+    <string name="backup_import">Importar JSON o CSV</string>
+    <string name="backup_import_warning">En importar se substitueixen tots els electrodomèstics desats.</string>
+    <string name="backup_exported">Dades exportades</string>
+    <string name="backup_imported">%1$d electrodomèstics importats</string>
+    <string name="backup_error">No s\'ha pogut llegir el fitxer: %1$s</string>
+    <string name="share_as_text">Compartir com a text</string>
+    <string name="share_as_image">Compartir com a imatge</string>
+    <string name="share_chooser">Compartir resultat</string>
+    <string name="share_text">%1$s costa %2$s a l\'any (%3$s kWh) i %4$s al mes. Calculat amb WattCoste.</string>
+
+    <!-- Configuració -->
+    <string name="settings_title">Tarifa i impostos</string>
+    <string name="settings_tariff_simple">Preu únic</string>
+    <string name="settings_tariff_tou">Tarifa 2.0TD</string>
+    <string name="settings_price">Preu de l\'energia (€/kWh)</string>
+    <string name="settings_peak_price">Punta (€/kWh)</string>
+    <string name="settings_flat_price">Pla (€/kWh)</string>
+    <string name="settings_off_peak_price">Vall (€/kWh)</string>
+    <string name="settings_tou_schedule">Vall: 0–8 h, caps de setmana i festius nacionals. Punta: 10–14 h i 18–22 h. Pla: la resta.</string>
+    <string name="settings_electricity_tax">Impost elèctric (%)</string>
+    <string name="settings_vat">IVA (%)</string>
+    <string name="settings_co2">Emissions (kg CO₂/kWh)</string>
+    <string name="settings_reset">Restaurar valors d\'exemple</string>
+
+    <!-- Categories -->
+    <string name="category_fridge">Frigorífic</string>
+    <string name="category_freezer">Congelador</string>
+    <string name="category_washing_machine">Rentadora</string>
+    <string name="category_dryer">Assecadora</string>
+    <string name="category_dishwasher">Rentaplats</string>
+    <string name="category_oven">Forn</string>
+    <string name="category_cooktop">Placa de cuina</string>
+    <string name="category_microwave">Microones</string>
+    <string name="category_small_kitchen">Petit electrodomèstic</string>
+    <string name="category_tv">TV i lleure</string>
+    <string name="category_computer">Ordinador</string>
+    <string name="category_air_conditioner">Aire condicionat</string>
+    <string name="category_heater">Calefacció</string>
+    <string name="category_water_heater">Aigua calenta</string>
+    <string name="category_iron">Planxa</string>
+    <string name="category_hair_dryer">Assecador de cabells</string>
+    <string name="category_router">Router</string>
+    <string name="category_lighting">Il·luminació</string>
+    <string name="category_ev_charger">Cotxe elèctric</string>
+    <string name="category_other">Altre</string>
+
+    <!-- Presets -->
+    <string name="preset_fridge">Nevera</string>
+    <string name="preset_freezer">Congelador</string>
+    <string name="preset_washing_machine">Rentadora</string>
+    <string name="preset_dryer">Assecadora</string>
+    <string name="preset_dishwasher">Rentaplats</string>
+    <string name="preset_oven">Forn</string>
+    <string name="preset_induction_cooktop">Placa d\'inducció</string>
+    <string name="preset_ceramic_cooktop">Vitroceràmica</string>
+    <string name="preset_microwave">Microones</string>
+    <string name="preset_kettle">Bullidor d\'aigua</string>
+    <string name="preset_coffee_maker">Cafetera</string>
+    <string name="preset_tv">Televisor</string>
+    <string name="preset_desktop_computer">Ordinador de sobretaula</string>
+    <string name="preset_laptop">Portàtil</string>
+    <string name="preset_game_console">Videoconsola</string>
+    <string name="preset_router">Router wifi</string>
+    <string name="preset_air_conditioner">Aire condicionat</string>
+    <string name="preset_electric_heater">Radiador elèctric</string>
+    <string name="preset_water_heater">Termo elèctric</string>
+    <string name="preset_iron">Planxa</string>
+    <string name="preset_hair_dryer">Assecador de cabells</string>
+    <string name="preset_vacuum_cleaner">Aspiradora</string>
+    <string name="preset_led_bulb">Bombeta LED</string>
+    <string name="preset_ev_charger">Càrrega de cotxe elèctric</string>
+</resources>

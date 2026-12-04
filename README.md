@@ -4,7 +4,7 @@ App Android nativa que calcula cuánto cuesta la electricidad de cada electrodom
 y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctrico español
 (tarifa de acceso 2.0TD, PVPC).
 
-> **Estado:** fases 1 a 3 de 4 terminadas: dominio, persistencia, calculadora, Mi hogar, tarifas por tramos, comparador y gráficos.
+> **Estado:** las 4 fases están terminadas. 89 tests en verde con `./gradlew test`.
 
 > **Aviso:** los precios por defecto (0,15 €/kWh y los precios por tramo) son **de ejemplo** y
 > los consumos de los presets son **estimaciones**. Ajústalos con los datos de tu factura y de tus aparatos.
@@ -21,20 +21,24 @@ y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctri
 
 ## Funcionalidades
 
-| Funcionalidad | Estado |
+| Pantalla | Qué hace |
 | --- | --- |
-| Cálculo de kWh y coste por día, semana, mes y año (energía, standby, impuestos) | Dominio ✔ |
-| Modo etiqueta energética (kWh/año) | Dominio ✔ |
-| 24 presets de electrodomésticos editables | Dominio ✔ |
-| Tarifa simple y 2.0TD con reparto por % o por hora de inicio | Dominio ✔ |
-| Impuesto eléctrico e IVA configurables | Dominio ✔ |
-| Comparador de escenarios y de modelos (ahorro y retorno de inversión) | Dominio ✔ |
-| Resumen del hogar, ranking, CO₂ y consejos de ahorro | Dominio ✔ |
-| Franja más barata del PVPC | Dominio ✔ (descarga en fase 4) |
-| Validación de entradas | Dominio ✔ |
-| Persistencia (Room + DataStore), calculadora, resultado, Mi hogar y ajustes | App ✔ |
-| Comparador con gráfico de barras y tabla; gráfico circular en Mi hogar | App ✔ |
-| PVPC, exportar/importar, compartir, catalán | Fase 4 |
+| **Mi hogar** | lista de electrodomésticos con coste mensual y anual, total del hogar, gráfico circular del consumo, ranking de los que más gastan, CO₂ estimado y consejos de ahorro |
+| **Añadir / editar** | buscador de 24 presets editables; potencia en W o kW o consumo de la etiqueta energética; horas y minutos, días por semana, ciclo de trabajo, standby y reparto por tramos (porcentajes u hora de inicio); validación con mensajes claros |
+| **Resultado** | kWh y coste por día, semana, mes y año, desglosado en energía, standby e impuestos; compartir como texto o como imagen |
+| **Comparador** | escenarios de uso del mismo aparato (hasta 4) o modelo viejo frente a nuevo con ahorro anual y años de retorno; gráfico de barras y tabla con la opción más barata resaltada |
+| **Mejor hora** | PVPC del día desde la API de REE, franja de N horas más barata y coste estimado para un aparato; funciona sin conexión con el último dato guardado |
+| **Ajustes** | tarifa simple o 2.0TD, impuesto eléctrico, IVA y factor de CO₂ (se aplican al momento); exportar a JSON o CSV e importar |
+
+Además: Material 3 con Dynamic Color y modo oscuro, español y catalán, formato de número y moneda
+según el idioma, textos escalables y `contentDescription` en los iconos con significado.
+
+Criterios de aceptación cubiertos:
+
+- Nevera desde preset con coste anual en 3 toques (+, «Nevera», Guardar). Lo comprueba `AddApplianceFlowTest`.
+- Al cambiar la tarifa en Ajustes todo se recalcula al momento (los ViewModels combinan el `Flow` de ajustes). Lo comprueba `CompareViewModelTest`.
+- El comparador muestra ahorro anual y años de retorno.
+- Todo funciona sin conexión salvo la descarga del PVPC (que además usa la caché).
 
 ## Arquitectura
 
@@ -43,17 +47,17 @@ hacia dentro: `:app` → `:data` → `:domain`.
 
 ```text
 ┌──────────────────────────────┐
-│ :app   (Jetpack Compose, MVVM, Hilt)   ← fase 2 ✔
-│   ui/home, ui/editor, ui/result, ui/compare, ui/settings, ui/pvpc
+│ :app   (Jetpack Compose, MVVM, Hilt)
+│   ui/home, ui/editor, ui/result, ui/compare, ui/pvpc, ui/settings
 └──────────────┬───────────────┘
                │ usa casos de uso
 ┌──────────────▼───────────────┐
-│ :data  (Room, DataStore, Retrofit)     ← fase 2 ✔
+│ :data  (Room, DataStore, Retrofit)
 │   implementa los repositorios del dominio
 └──────────────┬───────────────┘
                │ implementa interfaces
 ┌──────────────▼───────────────┐
-│ :domain (Kotlin puro, sin Android)     ← fase 1 ✔
+│ :domain (Kotlin puro, sin Android)
 │   model/      Appliance, Tariff, TaxConfig, CostBreakdown...
 │   usecase/    un caso de uso por cálculo
 │   tariff/     TouCalendar (horario 2.0TD y festivos)
@@ -75,7 +79,9 @@ una función `@Composable` sin estado que lo pinta (fácil de previsualizar y pr
 | `ui/result` | coste por día, semana, mes y año con desglose |
 | `ui/compare` | comparador de escenarios y de modelos (ahorro y años de retorno) |
 | `ui/charts` | gráfico de barras y gráfico circular hechos con Compose |
-| `ui/settings` | tarifa simple o 2.0TD, impuestos y factor de CO₂ (se guardan al momento) |
+| `ui/pvpc` | Mejor hora: precios PVPC y franja más barata |
+| `ui/settings` | tarifa simple o 2.0TD, impuestos y CO₂ (se guardan al momento); copia de seguridad |
+| `share` | compartir resultado como texto o imagen PNG (`FileProvider`) |
 | `ui/navigation` | rutas tipadas y barra inferior |
 | `ui/format` | formato de moneda y números según el idioma |
 | `ui/components` | campos numéricos, tarjetas, iconos de categoría |
@@ -87,7 +93,18 @@ cambiar la tarifa en Ajustes, todos los costes se recalculan al instante.
 
 - **Room** (`WattCosteDatabase`): tablas `appliances` y `pvpc_prices`. Los `BigDecimal` se guardan como texto.
 - **DataStore** (`DataStoreSettingsRepository`): tarifa, impuestos y CO₂.
-- **Hilt** (`DataModule.kt`): proporciona base de datos, DataStore y repositorios.
+- **Retrofit + kotlinx.serialization** (`remote/`): API de REE. `CachedPvpcRepository` guarda cada
+  descarga en Room y, sin conexión, devuelve el último día guardado (se conservan 7 días).
+- **Exportar/importar** (`io/BackupCodec`): JSON con aparatos y ajustes, o CSV solo con aparatos.
+  Los decimales se escriben con punto y sin redondear para que la importación sea exacta.
+- **Hilt** (`DataModule.kt`): proporciona base de datos, DataStore, Retrofit y repositorios.
+
+### Idiomas
+
+Todos los textos están en `app/src/main/res/values/strings.xml` (español, idioma por defecto) y
+`values-ca/strings.xml` (catalán). Para añadir inglés basta con crear `values-en/strings.xml` con
+las mismas claves y añadir `<locale android:name="en" />` a `res/xml/locales_config.xml`.
+Android Lint avisa si falta alguna traducción.
 
 ### Módulo `:domain`
 
@@ -154,8 +171,8 @@ El wrapper descarga la versión correcta de Gradle (9.9.3).
 | Módulo | Qué se prueba | Herramientas |
 | --- | --- | --- |
 | `:domain` | todos los casos de uso de cálculo, calendario 2.0TD, presets y validación | JUnit 6 + Truth |
-| `:data` | guardado y lectura de aparatos (Room) y de ajustes (DataStore) | JUnit 4 + Robolectric |
-| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques; comparador (ahorro, retorno y recálculo al cambiar la tarifa) | Compose UI Test + Hilt + Robolectric |
+| `:data` | Room, DataStore, exportar/importar JSON y CSV, parser del PVPC y caché sin conexión | JUnit 4 + Robolectric |
+| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques; comparador (ahorro, retorno y recálculo al cambiar la tarifa); Mejor hora | Compose UI Test + Hilt + Robolectric |
 
 ### Versiones principales
 
@@ -187,7 +204,11 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
    ahorra, no hay periodo de retorno. Los escenarios no se guardan: viven mientras la pantalla está abierta.
 9. **Gráficos con Compose, sin Vico.** Las barras y el circular son sencillos, así que se dibujan con
    Compose (`ui/charts`). Así no hay otra dependencia y cada barra tiene su texto para lectores de pantalla.
-10. **Mes y año con etiqueta energética.** El año se calcula como semana × 52 (364 días), igual que en
+10. **Mejor hora.** La franja no cruza la medianoche. El coste estimado usa la energía activa de un día
+    de uso al precio medio de la franja, con impuestos. Los precios PVPC no sustituyen a los de Ajustes.
+11. **Importar sustituye.** Importar reemplaza todos los aparatos (y los ajustes si el fichero es JSON),
+    para que el resultado sea predecible. La app avisa antes en pantalla.
+12. **Mes y año con etiqueta energética.** El año se calcula como semana × 52 (364 días), igual que en
     el modo por potencia, así que una etiqueta de 365 kWh da 364 kWh/año en la app.
 
 ## Limitaciones conocidas
@@ -197,10 +218,16 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
   coste de la energía consumida por cada aparato, no la factura completa.
 - El consumo real depende del modelo, del programa y del uso; los presets son orientativos.
 - El factor de CO₂ (0,15 kg/kWh por defecto) es una media y varía según el mix de generación.
+- **PVPC:** el formato de la API de REE se ha implementado según su documentación pública (serie
+  `1001`, precios en €/MWh) y se prueba con respuestas simuladas; no se ha podido probar contra el
+  servidor real desde el entorno de desarrollo. Si REE cambia el formato, solo hay que tocar
+  `data/remote/PvpcParser.kt`.
+- Los escenarios del comparador no se guardan.
+- El horario 2.0TD de la pantalla Mejor hora usa la hora local del dispositivo.
 
 ## Hoja de ruta
 
 - [x] **Fase 1:** dominio y tests de cálculo.
 - [x] **Fase 2:** Room, DataStore, Hilt, calculadora y Mi hogar.
 - [x] **Fase 3:** tarifas por tramos, comparador y gráficos.
-- [ ] **Fase 4:** PVPC, exportar/importar, compartir, catalán y accesibilidad.
+- [x] **Fase 4:** PVPC, exportar/importar, compartir, catalán y accesibilidad.
