@@ -16,9 +16,18 @@ object TestTags {
     const val ANNUAL_SAVING = "annual_saving"
     const val PAYBACK = "payback"
     const val PIE_CHART = "pie_chart"
+    const val TARIFF_PRESETS_BUTTON = "tariff_presets_button"
+    const val READ_BILL_BUTTON = "read_bill_button"
+    const val BILL_PICK_IMAGE = "bill_pick_image"
+    const val BILL_SIMPLE_PRICE = "bill_simple_price"
+    const val BILL_SAVE = "bill_save"
+    const val SETTINGS_SIMPLE_PRICE = "settings_simple_price"
 
     /** Etiqueta del botón de un preset. */
     fun preset(id: String) = "preset_$id"
+
+    /** Etiqueta de una tarifa típica en la lista. */
+    fun tariffPreset(id: String) = "tariff_preset_$id"
 }
 
 /** Alias de [testTag] para usar en los componentes comunes. */

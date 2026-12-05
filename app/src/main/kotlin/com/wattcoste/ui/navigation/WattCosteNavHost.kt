@@ -26,6 +26,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.wattcoste.R
+import com.wattcoste.ui.bill.BillScanRoute as BillScanScreenRoute
 import com.wattcoste.ui.compare.CompareRoute as CompareScreenRoute
 import com.wattcoste.ui.editor.EditorRoute as EditorScreenRoute
 import com.wattcoste.ui.home.HomeRoute as HomeScreenRoute
@@ -108,7 +109,18 @@ fun WattCosteNavHost() {
             }
             composable<CompareRoute> { CompareScreenRoute() }
             composable<PvpcRoute> { PvpcScreenRoute() }
-            composable<SettingsRoute> { SettingsScreenRoute(extraContent = { BackupSection() }) }
+            composable<SettingsRoute> {
+                SettingsScreenRoute(
+                    onReadBill = { navController.navigate(BillScanRoute) },
+                    extraContent = { BackupSection() },
+                )
+            }
+            composable<BillScanRoute> {
+                BillScanScreenRoute(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() },
+                )
+            }
         }
     }
 }

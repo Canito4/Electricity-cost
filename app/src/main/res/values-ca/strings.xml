@@ -229,5 +229,43 @@
     <string name="info_start_hour">Hora a la qual acostumes a engegar l\'aparell, de 0 a 23 (per exemple, 22 per a les deu de la nit). Amb la durada d\'ús, l\'app calcula quant consum cau en punta, pla i vall.</string>
     <string name="info_purchase_price">Opcional. Només s\'utilitza al comparador, per calcular en quants anys recuperes el cost d\'un aparell més eficient amb el que estalvies a la factura.</string>
     <string name="info_electricity_tax">Impost especial sobre l\'electricitat. S\'aplica a l\'import de l\'energia abans de l\'IVA. El trobaràs a la factura com a «Impost elèctric» o «IEE».</string>
+    <string name="info_energy_price">És el que pagues per cada kWh que consumeixes, sense impostos. A la factura apareix com a «Terme d\'energia» o «Energia consumida», en €/kWh. No el confonguis amb el terme de potència, que es paga en €/kW al dia. Si no ho saps, fes servir «Tarifes típiques» o «Llegir factura».</string>
     <string name="info_co2">Quilos de CO₂ que s\'emeten de mitjana per produir 1 kWh a la xarxa elèctrica. S\'utilitza per calcular la petjada de carboni de cada aparell. Si no ho saps, deixa el valor per defecte.</string>
+
+    <!-- Tarifes típiques -->
+    <string name="settings_tariff_presets">Tarifes típiques</string>
+    <string name="settings_read_bill">Llegir factura</string>
+    <string name="tariff_presets_title">Tarifes típiques</string>
+    <string name="tariff_presets_disclaimer">Preus orientatius de l\'energia, sense impostos, de %1$s. No són ofertes de cap comercialitzadora i canvien sovint: compara\'ls amb la teva factura. Després d\'escollir-ne un pots canviar els preus.</string>
+    <string name="tariff_presets_outdated">Aquests preus tenen més de 6 mesos i poden estar desactualitzats.</string>
+    <string name="tariff_presets_simple_prices">%1$s €/kWh a totes hores</string>
+    <string name="tariff_presets_tou_prices">Punta %1$s · Pla %2$s · Vall %3$s €/kWh</string>
+    <string name="tariff_preset_fixed_low">Preu únic econòmic</string>
+    <string name="tariff_preset_fixed_low_desc">Ofertes de mercat lliure de les més barates.</string>
+    <string name="tariff_preset_fixed_mid">Preu únic mitjà</string>
+    <string name="tariff_preset_fixed_mid_desc">Preu habitual d\'una oferta de mercat lliure.</string>
+    <string name="tariff_preset_fixed_high">Preu únic alt</string>
+    <string name="tariff_preset_fixed_high_desc">Ofertes cares o contractes antics sense revisar.</string>
+    <string name="tariff_preset_pvpc_average">PVPC (mitjana aproximada)</string>
+    <string name="tariff_preset_pvpc_average_desc">Tarifa regulada. El preu canvia cada hora; aquí s\'utilitza una mitjana. Per al preu del dia, mira «Millor hora».</string>
+    <string name="tariff_preset_tou_typical">2.0TD amb discriminació horària</string>
+    <string name="tariff_preset_tou_typical_desc">Tres preus típics de mercat lliure per a punta, pla i vall.</string>
+    <string name="tariff_preset_tou_night">2.0TD amb vall molt barata</string>
+    <string name="tariff_preset_tou_night_desc">Pensada per carregar el cotxe elèctric o fer servir aparells de nit. La punta surt més cara.</string>
+    <string name="tariff_preset_unknown">Tarifa</string>
+
+    <!-- Llegir factura -->
+    <string name="bill_title">Llegir factura</string>
+    <string name="bill_intro">Fes una foto de la pàgina de la factura on surt el preu de l\'energia (€/kWh). El text es llegeix al mòbil: la imatge no s\'envia enlloc.</string>
+    <string name="bill_take_photo">Fer foto</string>
+    <string name="bill_pick_image">Escollir imatge</string>
+    <string name="bill_tips">Consells: bona llum, la factura plana i el text recte i enfocat. Si la factura és un PDF, fes-ne una captura de pantalla.</string>
+    <string name="bill_reading">Llegint la factura…</string>
+    <string name="bill_read_error">No s\'ha pogut llegir la imatge. Prova amb una altra foto.</string>
+    <string name="bill_nothing_found">No s\'ha trobat cap preu en €/kWh. Escriu-lo a mà o prova amb una altra foto.</string>
+    <string name="bill_review_note">Revisa els preus abans de desar-los: la lectura automàtica es pot equivocar. Són preus de l\'energia sense impostos. Al PVPC la factura separa peatges i energia, així que és millor fer servir «Tarifes típiques» o «Millor hora».</string>
+    <string name="bill_save">Desar com la meva tarifa</string>
+    <string name="bill_retry">Provar amb una altra foto</string>
+    <string name="bill_show_text">Veure el text llegit</string>
+    <string name="bill_hide_text">Amagar el text llegit</string>
 </resources>

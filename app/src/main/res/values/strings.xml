@@ -236,5 +236,43 @@
     <string name="info_start_hour">Hora a la que sueles encender el aparato, de 0 a 23 (por ejemplo, 22 para las diez de la noche). Con la duración de uso, la app calcula cuánto consumo cae en punta, llano y valle.</string>
     <string name="info_purchase_price">Opcional. Solo se usa en el comparador, para calcular en cuántos años recuperas lo que cuesta un aparato más eficiente con lo que ahorras en la factura.</string>
     <string name="info_electricity_tax">Impuesto especial sobre la electricidad. Se aplica al importe de la energía antes del IVA. Lo encontrarás en tu factura como «Impuesto eléctrico» o «IEE».</string>
+    <string name="info_energy_price">Es lo que pagas por cada kWh que consumes, sin impuestos. En la factura aparece como «Término de energía» o «Energía consumida», en €/kWh. No lo confundas con el término de potencia, que se paga en €/kW al día. Si no lo sabes, usa «Tarifas típicas» o «Leer factura».</string>
     <string name="info_co2">Kilos de CO₂ que se emiten de media para producir 1 kWh en la red eléctrica. Se usa para calcular la huella de carbono de cada aparato. Si no lo sabes, deja el valor por defecto.</string>
+
+    <!-- Tarifas típicas -->
+    <string name="settings_tariff_presets">Tarifas típicas</string>
+    <string name="settings_read_bill">Leer factura</string>
+    <string name="tariff_presets_title">Tarifas típicas</string>
+    <string name="tariff_presets_disclaimer">Precios orientativos de la energía, sin impuestos, de %1$s. No son ofertas de ninguna comercializadora y cambian a menudo: compáralos con tu factura. Después de elegir uno puedes cambiar los precios.</string>
+    <string name="tariff_presets_outdated">Estos precios tienen más de 6 meses y pueden estar desactualizados.</string>
+    <string name="tariff_presets_simple_prices">%1$s €/kWh a todas horas</string>
+    <string name="tariff_presets_tou_prices">Punta %1$s · Llano %2$s · Valle %3$s €/kWh</string>
+    <string name="tariff_preset_fixed_low">Precio único económico</string>
+    <string name="tariff_preset_fixed_low_desc">Ofertas de mercado libre de las más baratas.</string>
+    <string name="tariff_preset_fixed_mid">Precio único medio</string>
+    <string name="tariff_preset_fixed_mid_desc">Precio habitual de una oferta de mercado libre.</string>
+    <string name="tariff_preset_fixed_high">Precio único alto</string>
+    <string name="tariff_preset_fixed_high_desc">Ofertas caras o contratos antiguos sin revisar.</string>
+    <string name="tariff_preset_pvpc_average">PVPC (media aproximada)</string>
+    <string name="tariff_preset_pvpc_average_desc">Tarifa regulada. El precio cambia cada hora; aquí se usa una media. Para el precio del día, mira «Mejor hora».</string>
+    <string name="tariff_preset_tou_typical">2.0TD con discriminación horaria</string>
+    <string name="tariff_preset_tou_typical_desc">Tres precios típicos de mercado libre para punta, llano y valle.</string>
+    <string name="tariff_preset_tou_night">2.0TD con valle muy barato</string>
+    <string name="tariff_preset_tou_night_desc">Pensada para cargar el coche eléctrico o usar aparatos de noche. La punta sale más cara.</string>
+    <string name="tariff_preset_unknown">Tarifa</string>
+
+    <!-- Leer factura -->
+    <string name="bill_title">Leer factura</string>
+    <string name="bill_intro">Haz una foto de la página de la factura donde aparece el precio de la energía (€/kWh). El texto se lee en el móvil: la imagen no se envía a ningún sitio.</string>
+    <string name="bill_take_photo">Hacer foto</string>
+    <string name="bill_pick_image">Elegir imagen</string>
+    <string name="bill_tips">Consejos: buena luz, la factura plana y el texto recto y enfocado. Si tu factura es un PDF, haz una captura de pantalla.</string>
+    <string name="bill_reading">Leyendo la factura…</string>
+    <string name="bill_read_error">No se ha podido leer la imagen. Prueba con otra foto.</string>
+    <string name="bill_nothing_found">No se ha encontrado ningún precio en €/kWh. Escríbelo a mano o prueba con otra foto.</string>
+    <string name="bill_review_note">Revisa los precios antes de guardarlos: la lectura automática puede equivocarse. Son precios de la energía sin impuestos. En el PVPC la factura separa peajes y energía, así que es mejor usar «Tarifas típicas» o «Mejor hora».</string>
+    <string name="bill_save">Guardar como mi tarifa</string>
+    <string name="bill_retry">Probar con otra foto</string>
+    <string name="bill_show_text">Ver el texto leído</string>
+    <string name="bill_hide_text">Ocultar el texto leído</string>
 </resources>

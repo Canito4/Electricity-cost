@@ -4,7 +4,7 @@ App Android nativa que calcula cuánto cuesta la electricidad de cada electrodom
 y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctrico español
 (tarifa de acceso 2.0TD, PVPC).
 
-> **Estado:** las 4 fases están terminadas. 89 tests en verde con `./gradlew test`.
+> **Estado:** las 4 fases están terminadas. 114 tests en verde con `./gradlew test`.
 
 > **Aviso:** los precios por defecto (0,15 €/kWh y los precios por tramo) son **de ejemplo** y
 > los consumos de los presets son **estimaciones**. Ajústalos con los datos de tu factura y de tus aparatos.
@@ -28,7 +28,8 @@ y permite comparar usos y modelos para ahorrar. Pensada para el mercado eléctri
 | **Resultado** | kWh y coste por día, semana, mes y año, desglosado en energía, standby e impuestos; compartir como texto o como imagen |
 | **Comparador** | escenarios de uso del mismo aparato (hasta 4) o modelo viejo frente a nuevo con ahorro anual y años de retorno; gráfico de barras y tabla con la opción más barata resaltada |
 | **Mejor hora** | PVPC del día desde la API de REE, franja de N horas más barata y coste estimado para un aparato; funciona sin conexión con el último dato guardado |
-| **Ajustes** | tarifa simple o 2.0TD, impuesto eléctrico, IVA y factor de CO₂ (se aplican al momento); exportar a JSON o CSV e importar |
+| **Ajustes** | tarifa simple o 2.0TD, impuesto eléctrico, IVA y factor de CO₂ (se aplican al momento); lista de tarifas típicas para rellenar los precios; exportar a JSON o CSV e importar |
+| **Leer factura** | foto de la factura (cámara o galería), lectura del texto en el móvil con ML Kit y propuesta del precio único o de punta, llano y valle; el usuario los revisa y corrige antes de guardarlos |
 
 Además: Material 3 con Dynamic Color y modo oscuro, español y catalán, formato de número y moneda
 según el idioma, textos escalables y `contentDescription` en los iconos con significado.
@@ -48,7 +49,8 @@ hacia dentro: `:app` → `:data` → `:domain`.
 ```text
 ┌──────────────────────────────┐
 │ :app   (Jetpack Compose, MVVM, Hilt)
-│   ui/home, ui/editor, ui/result, ui/compare, ui/pvpc, ui/settings
+│   ui/home, ui/editor, ui/result, ui/compare, ui/pvpc, ui/settings, ui/bill
+│   ocr/  (ML Kit: texto de la foto de la factura)
 └──────────────┬───────────────┘
                │ usa casos de uso
 ┌──────────────▼───────────────┐
@@ -60,7 +62,7 @@ hacia dentro: `:app` → `:data` → `:domain`.
 │ :domain (Kotlin puro, sin Android)
 │   model/      Appliance, Tariff, TaxConfig, CostBreakdown...
 │   usecase/    un caso de uso por cálculo
-│   tariff/     TouCalendar (horario 2.0TD y festivos)
+│   tariff/     TouCalendar (horario 2.0TD y festivos), TariffPresetCatalog (tarifas típicas)
 │   preset/     PresetCatalog (24 presets)
 │   repository/ interfaces de acceso a datos
 │   util/       Decimals (BigDecimal)
@@ -80,7 +82,9 @@ una función `@Composable` sin estado que lo pinta (fácil de previsualizar y pr
 | `ui/compare` | comparador de escenarios y de modelos (ahorro y años de retorno) |
 | `ui/charts` | gráfico de barras y gráfico circular hechos con Compose |
 | `ui/pvpc` | Mejor hora: precios PVPC y franja más barata |
-| `ui/settings` | tarifa simple o 2.0TD, impuestos y CO₂ (se guardan al momento); copia de seguridad |
+| `ui/settings` | tarifa simple o 2.0TD, impuestos y CO₂ (se guardan al momento); tarifas típicas; copia de seguridad |
+| `ui/bill` | Leer factura: elegir o hacer la foto, revisar los precios leídos y guardarlos |
+| `ocr` | `BillTextRecognizer` con ML Kit (en el dispositivo) y `TextRows`, que rehace las filas de la tabla |
 | `share` | compartir resultado como texto o imagen PNG (`FileProvider`) |
 | `ui/navigation` | rutas tipadas y barra inferior |
 | `ui/format` | formato de moneda y números según el idioma |
@@ -129,6 +133,7 @@ Casos de uso (paquete `com.wattcoste.domain.usecase`):
 | `FindCheapestWindowUseCase` | N horas consecutivas más baratas del PVPC |
 | `GenerateSavingTipsUseCase` | consejos de ahorro por reglas |
 | `ValidateApplianceInputUseCase` | valida el formulario y crea el `Appliance` |
+| `ParseBillTextUseCase` | busca el precio €/kWh (único o por tramos) en el texto de una factura |
 
 ### Dinero y precisión
 
@@ -170,9 +175,9 @@ El wrapper descarga la versión correcta de Gradle (9.9.3).
 
 | Módulo | Qué se prueba | Herramientas |
 | --- | --- | --- |
-| `:domain` | todos los casos de uso de cálculo, calendario 2.0TD, presets y validación | JUnit 6 + Truth |
+| `:domain` | todos los casos de uso de cálculo, calendario 2.0TD, presets, tarifas típicas, lectura de facturas y validación | JUnit 6 + Truth |
 | `:data` | Room, DataStore, exportar/importar JSON y CSV, parser del PVPC y caché sin conexión | JUnit 4 + Robolectric |
-| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques; comparador (ahorro, retorno y recálculo al cambiar la tarifa); Mejor hora | Compose UI Test + Hilt + Robolectric |
+| `:app` | flujo «añadir una nevera desde el preset y ver el coste anual» en 3 toques; elegir una tarifa típica en Ajustes; Leer factura (con OCR simulado); filas del OCR; comparador (ahorro, retorno y recálculo al cambiar la tarifa); Mejor hora | Compose UI Test + Hilt + Robolectric |
 
 ### Versiones principales
 
@@ -211,6 +216,16 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
 12. **Mes y año con etiqueta energética.** El año se calcula como semana × 52 (364 días), igual que en
     el modo por potencia, así que una etiqueta de 365 kWh da 364 kWh/año en la app.
 
+13. **Tarifas típicas.** Son perfiles genéricos (precio único bajo, medio y alto, media del PVPC y
+    dos 2.0TD), no ofertas de comercializadoras concretas, porque cambian a menudo. Llevan el mes de
+    referencia (noviembre de 2026) y la app avisa si tienen más de 6 meses. Al elegir una se cambian
+    el modo y los precios; los impuestos y el CO₂ se conservan. Se actualizan en `TariffPresetCatalog`.
+14. **Leer factura.** OCR con ML Kit en el dispositivo (modelo incluido en la app, sin conexión y sin
+    enviar la imagen). Solo cuenta importes seguidos de «€/kWh» y descarta peajes y cargos, potencia,
+    descuentos, impuestos, alquiler y excedentes. El tramo se reconoce por punta/llano/valle (o
+    pla/vall en catalán) y P1/P2/P3. Si los tres tramos tienen el mismo precio, se propone precio
+    único. El usuario siempre revisa los valores antes de guardarlos.
+
 ## Limitaciones conocidas
 
 - Solo horario peninsular de la 2.0TD; Canarias, Baleares, Ceuta y Melilla no se modelan aparte.
@@ -223,6 +238,11 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
   servidor real desde el entorno de desarrollo. Si REE cambia el formato, solo hay que tocar
   `data/remote/PvpcParser.kt`.
 - Los escenarios del comparador no se guardan.
+- **Leer factura:** cada comercializadora maqueta la factura a su manera, así que la lectura puede
+  fallar o confundir precios con fotos torcidas o poco nítidas. En las facturas del PVPC el precio
+  aparece repartido entre peajes y energía, y la app no los suma: para el PVPC es mejor usar la
+  tarifa típica o la pantalla Mejor hora. Solo lee imágenes; un PDF hay que pasarlo a captura.
+- Los precios de las tarifas típicas son orientativos y envejecen; hay que actualizarlos a mano.
 - El horario 2.0TD de la pantalla Mejor hora usa la hora local del dispositivo.
 
 ## Hoja de ruta
@@ -231,3 +251,4 @@ Cuando el enunciado era ambiguo se eligió la opción más sencilla:
 - [x] **Fase 2:** Room, DataStore, Hilt, calculadora y Mi hogar.
 - [x] **Fase 3:** tarifas por tramos, comparador y gráficos.
 - [x] **Fase 4:** PVPC, exportar/importar, compartir, catalán y accesibilidad.
+- [x] **Tarifas típicas y Leer factura** (OCR en el dispositivo con pantalla de confirmación).
