@@ -30,3 +30,7 @@ data object CompareRoute
 /** Mejor hora según el PVPC del día. */
 @Serializable
 data object PvpcRoute
+
+/** Leer el precio de la energía de una foto de la factura. */
+@Serializable
+data object BillScanRoute
