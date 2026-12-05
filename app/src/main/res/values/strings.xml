@@ -60,7 +60,7 @@
     <string name="editor_minutes">Minutos</string>
     <string name="editor_days">Días por semana</string>
     <string name="editor_duty">Ciclo de trabajo (%)</string>
-    <string name="editor_duty_help">Parte del tiempo en que funciona a plena potencia. Una nevera ronda el 35 %.</string>
+    <string name="editor_duty_help">Porcentaje del tiempo de uso en que el aparato consume de verdad a plena potencia. Muchos aparatos se encienden y apagan solos: una nevera está enchufada las 24 h, pero el motor solo funciona más o menos el 35 % del tiempo. Si funciona sin parar (una bombilla, un secador), deja 100 %. Al elegir un preset se rellena solo.</string>
     <string name="editor_standby_section">Standby (opcional)</string>
     <string name="editor_standby_w">Consumo en standby (W)</string>
     <string name="editor_standby_hours">Horas en standby al día</string>
@@ -224,4 +224,17 @@
     <string name="preset_vacuum_cleaner">Aspiradora</string>
     <string name="preset_led_bulb">Bombilla LED</string>
     <string name="preset_ev_charger">Carga de coche eléctrico</string>
+    <!-- Ayudas "i" de los campos -->
+    <string name="info_more_about">Más información: %1$s</string>
+    <string name="info_ok">Entendido</string>
+    <string name="info_power">Es lo que consume el aparato mientras funciona. Viene en la pegatina o placa de características (detrás o debajo del aparato) o en el manual, en vatios (W) o kilovatios (kW). 1 kW = 1000 W.</string>
+    <string name="info_annual_kwh">Es el consumo anual que aparece en la etiqueta energética, en kWh/año (por ejemplo, «150 kWh/annum»). Ya incluye un uso típico, así que no hace falta indicar horas: la app lo reparte por igual entre todos los días del año.</string>
+    <string name="info_hours">Tiempo que está funcionando cada día que lo usas. Se suma a los minutos: 1 h y 30 min son hora y media. Si no lo usas todos los días, indícalo en «Días por semana».</string>
+    <string name="info_days">Cuántos días de la semana lo usas, de 1 a 7. Por ejemplo, una lavadora que pones tres veces por semana: 3. Una nevera, que está siempre enchufada: 7.</string>
+    <string name="info_standby">Es lo que gasta el aparato apagado pero enchufado, por ejemplo con la lucecita encendida (tele, microondas, cargadores). Suele estar entre 0,5 y 5 W. Indica los vatios y cuántas horas al día pasa así. Si lo desenchufas o no lo sabes, déjalo vacío.</string>
+    <string name="info_tou">Con la tarifa 2.0TD el precio cambia según la hora. Punta (la más cara): de 10 a 14 h y de 18 a 22 h de lunes a viernes. Llano: de 8 a 10 h, de 14 a 18 h y de 22 a 24 h de lunes a viernes. Valle (la más barata): de 0 a 8 h, y todo el día los fines de semana y festivos nacionales.\n\nPuedes indicar qué porcentaje del consumo cae en cada tramo (deben sumar 100 %) o la hora a la que sueles encenderlo, y la app lo reparte sola.</string>
+    <string name="info_start_hour">Hora a la que sueles encender el aparato, de 0 a 23 (por ejemplo, 22 para las diez de la noche). Con la duración de uso, la app calcula cuánto consumo cae en punta, llano y valle.</string>
+    <string name="info_purchase_price">Opcional. Solo se usa en el comparador, para calcular en cuántos años recuperas lo que cuesta un aparato más eficiente con lo que ahorras en la factura.</string>
+    <string name="info_electricity_tax">Impuesto especial sobre la electricidad. Se aplica al importe de la energía antes del IVA. Lo encontrarás en tu factura como «Impuesto eléctrico» o «IEE».</string>
+    <string name="info_co2">Kilos de CO₂ que se emiten de media para producir 1 kWh en la red eléctrica. Se usa para calcular la huella de carbono de cada aparato. Si no lo sabes, deja el valor por defecto.</string>
 </resources>

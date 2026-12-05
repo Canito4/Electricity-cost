@@ -54,7 +54,7 @@
     <string name="editor_minutes">Minuts</string>
     <string name="editor_days">Dies per setmana</string>
     <string name="editor_duty">Cicle de treball (%)</string>
-    <string name="editor_duty_help">Part del temps en què funciona a plena potència. Una nevera ronda el 35 %.</string>
+    <string name="editor_duty_help">Percentatge del temps d\'ús en què l\'aparell consumeix de veritat a plena potència. Molts aparells s\'engeguen i s\'apaguen sols: una nevera està endollada les 24 h, però el motor només funciona més o menys el 35 % del temps. Si funciona sense parar (una bombeta, un assecador), deixa 100 %. En triar un preset s\'omple sol.</string>
     <string name="editor_standby_section">Standby (opcional)</string>
     <string name="editor_standby_w">Consum en standby (W)</string>
     <string name="editor_standby_hours">Hores en standby al dia</string>
@@ -217,4 +217,17 @@
     <string name="preset_vacuum_cleaner">Aspiradora</string>
     <string name="preset_led_bulb">Bombeta LED</string>
     <string name="preset_ev_charger">Càrrega de cotxe elèctric</string>
+    <!-- Ajudes "i" dels camps -->
+    <string name="info_more_about">Més informació: %1$s</string>
+    <string name="info_ok">Entesos</string>
+    <string name="info_power">És el que consumeix l\'aparell mentre funciona. Apareix a l\'adhesiu o placa de característiques (al darrere o a sota de l\'aparell) o al manual, en watts (W) o quilowatts (kW). 1 kW = 1000 W.</string>
+    <string name="info_annual_kwh">És el consum anual que apareix a l\'etiqueta energètica, en kWh/any (per exemple, «150 kWh/annum»). Ja inclou un ús típic, així que no cal indicar hores: l\'app el reparteix per igual entre tots els dies de l\'any.</string>
+    <string name="info_hours">Temps que està funcionant cada dia que l\'utilitzes. Se suma als minuts: 1 h i 30 min són una hora i mitja. Si no l\'utilitzes cada dia, indica-ho a «Dies per setmana».</string>
+    <string name="info_days">Quants dies de la setmana l\'utilitzes, de 1 a 7. Per exemple, una rentadora que poses tres cops per setmana: 3. Una nevera, que sempre està endollada: 7.</string>
+    <string name="info_standby">És el que gasta l\'aparell apagat però endollat, per exemple amb el llumet encès (tele, microones, carregadors). Sol estar entre 0,5 i 5 W. Indica els watts i quantes hores al dia hi passa. Si el desendolles o no ho saps, deixa-ho buit.</string>
+    <string name="info_tou">Amb la tarifa 2.0TD el preu canvia segons l\'hora. Punta (la més cara): de 10 a 14 h i de 18 a 22 h de dilluns a divendres. Pla: de 8 a 10 h, de 14 a 18 h i de 22 a 24 h de dilluns a divendres. Vall (la més barata): de 0 a 8 h, i tot el dia els caps de setmana i festius nacionals.\n\nPots indicar quin percentatge del consum cau a cada tram (han de sumar 100 %) o l\'hora a la qual l\'acostumes a engegar, i l\'app el reparteix sola.</string>
+    <string name="info_start_hour">Hora a la qual acostumes a engegar l\'aparell, de 0 a 23 (per exemple, 22 per a les deu de la nit). Amb la durada d\'ús, l\'app calcula quant consum cau en punta, pla i vall.</string>
+    <string name="info_purchase_price">Opcional. Només s\'utilitza al comparador, per calcular en quants anys recuperes el cost d\'un aparell més eficient amb el que estalvies a la factura.</string>
+    <string name="info_electricity_tax">Impost especial sobre l\'electricitat. S\'aplica a l\'import de l\'energia abans de l\'IVA. El trobaràs a la factura com a «Impost elèctric» o «IEE».</string>
+    <string name="info_co2">Quilos de CO₂ que s\'emeten de mitjana per produir 1 kWh a la xarxa elèctrica. S\'utilitza per calcular la petjada de carboni de cada aparell. Si no ho saps, deixa el valor per defecte.</string>
 </resources>

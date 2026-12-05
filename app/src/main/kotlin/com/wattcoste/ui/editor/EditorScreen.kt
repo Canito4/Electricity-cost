@@ -145,6 +145,7 @@ fun EditorScreen(
                 label = R.string.editor_purchase_price,
                 error = state.errors[Field.PURCHASE_PRICE],
                 modifier = Modifier.fillMaxWidth(),
+                info = R.string.info_purchase_price,
             )
 
             Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) {
@@ -237,6 +238,7 @@ internal fun ConsumptionSection(
             label = R.string.editor_annual_kwh,
             error = errors[Field.ANNUAL_KWH],
             modifier = Modifier.fillMaxWidth(),
+            info = R.string.info_annual_kwh,
         )
         return
     }
@@ -249,6 +251,7 @@ internal fun ConsumptionSection(
             error = errors[Field.POWER],
             modifier = Modifier.weight(1f),
             testTag = TestTags.POWER_FIELD,
+            info = R.string.info_power,
         )
         val units = listOf(
             ApplianceForm.PowerUnit.WATTS to R.string.editor_unit_w,
@@ -266,6 +269,7 @@ internal fun ConsumptionSection(
             error = errors[Field.HOURS],
             modifier = Modifier.weight(1f),
             testTag = TestTags.HOURS_FIELD,
+            info = R.string.info_hours,
         )
         NumberField(
             value = form.minutes,
@@ -284,6 +288,7 @@ internal fun ConsumptionSection(
             error = errors[Field.DAYS_PER_WEEK],
             decimal = false,
             modifier = Modifier.weight(1f),
+            info = R.string.info_days,
         )
         NumberField(
             value = form.dutyCyclePct,
@@ -291,12 +296,9 @@ internal fun ConsumptionSection(
             label = R.string.editor_duty,
             error = errors[Field.DUTY_CYCLE],
             modifier = Modifier.weight(1f),
+            info = R.string.editor_duty_help,
         )
     }
-    Text(
-        stringResource(R.string.editor_duty_help),
-        style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-    )
 }
 
 @Composable
@@ -305,7 +307,7 @@ internal fun StandbySection(
     errors: Map<Field, ValidationError>,
     onFormChange: (ApplianceForm) -> Unit,
 ) {
-    SectionTitle(stringResource(R.string.editor_standby_section))
+    SectionTitle(stringResource(R.string.editor_standby_section), info = R.string.info_standby)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumberField(
             value = form.standbyW,
@@ -330,7 +332,7 @@ internal fun TouSection(
     errors: Map<Field, ValidationError>,
     onFormChange: (ApplianceForm) -> Unit,
 ) {
-    SectionTitle(stringResource(R.string.editor_tou_section))
+    SectionTitle(stringResource(R.string.editor_tou_section), info = R.string.info_tou)
     val modes = listOf(
         ApplianceForm.TouMode.PERCENTAGES to R.string.editor_tou_percent,
         ApplianceForm.TouMode.START_HOUR to R.string.editor_tou_start,
@@ -344,6 +346,7 @@ internal fun TouSection(
             error = errors[Field.START_HOUR],
             decimal = false,
             modifier = Modifier.fillMaxWidth(),
+            info = R.string.info_start_hour,
         )
     } else {
         val error = errors[Field.TOU_PERCENTAGES]

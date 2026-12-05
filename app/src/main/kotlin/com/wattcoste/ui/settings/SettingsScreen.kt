@@ -82,15 +82,25 @@ fun SettingsScreen(
                 Text(stringResource(R.string.settings_tou_schedule), style = MaterialTheme.typography.bodySmall)
             }
 
-            NumberField(form.electricityTax, {
-                onFormChange(form.copy(electricityTax = it))
-            }, R.string.settings_electricity_tax, Modifier.fillMaxWidth(), errorOf(SettingsField.ELECTRICITY_TAX))
+            NumberField(
+                value = form.electricityTax,
+                onValueChange = { onFormChange(form.copy(electricityTax = it)) },
+                label = R.string.settings_electricity_tax,
+                modifier = Modifier.fillMaxWidth(),
+                error = errorOf(SettingsField.ELECTRICITY_TAX),
+                info = R.string.info_electricity_tax,
+            )
             NumberField(form.vat, {
                 onFormChange(form.copy(vat = it))
             }, R.string.settings_vat, Modifier.fillMaxWidth(), errorOf(SettingsField.VAT))
-            NumberField(form.co2, {
-                onFormChange(form.copy(co2 = it))
-            }, R.string.settings_co2, Modifier.fillMaxWidth(), errorOf(SettingsField.CO2))
+            NumberField(
+                value = form.co2,
+                onValueChange = { onFormChange(form.copy(co2 = it)) },
+                label = R.string.settings_co2,
+                modifier = Modifier.fillMaxWidth(),
+                error = errorOf(SettingsField.CO2),
+                info = R.string.info_co2,
+            )
 
             OutlinedButton(onClick = onReset, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.settings_reset))
