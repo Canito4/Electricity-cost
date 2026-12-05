@@ -7,6 +7,7 @@ import com.wattcoste.domain.model.Tariff
 import com.wattcoste.domain.model.TariffMode
 import com.wattcoste.domain.model.TaxConfig
 import com.wattcoste.domain.repository.SettingsRepository
+import com.wattcoste.domain.tariff.TariffPreset
 import com.wattcoste.domain.util.Decimals
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.math.BigDecimal
@@ -53,7 +54,24 @@ class SettingsViewModel @Inject constructor(private val repository: SettingsRepo
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     init {
+        refresh()
+    }
+
+    /**
+     * Vuelve a leer los ajustes guardados. Se llama al entrar en la pantalla, para mostrar los
+     * precios guardados desde otra pantalla (p. ej. «Leer factura»).
+     */
+    fun refresh() {
         viewModelScope.launch { load(repository.settings.first()) }
+    }
+
+    /** Aplica una tarifa típica: cambia el modo y los precios y conserva impuestos y CO₂. */
+    fun applyPreset(preset: TariffPreset) {
+        viewModelScope.launch {
+            val updated = repository.settings.first().withTariff(preset.tariff)
+            repository.update(updated)
+            load(updated)
+        }
     }
 
     /** El usuario ha cambiado un campo: se valida y, si todo es correcto, se guarda. */
