@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Textos de la interfaz en español (idioma por defecto).
+  Para añadir un idioma, copia este fichero a values-<código>/strings.xml y traduce los valores.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+    <string name="app_name" translatable="false">WattCoste</string>
+
+    <!-- Navegación -->
+    <string name="nav_home">Mi hogar</string>
+    <string name="nav_compare">Comparador</string>
+    <string name="nav_best_hour">Mejor hora</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="action_back">Volver</string>
+    <string name="action_add">Añadir electrodoméstico</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_cancel">Cancelar</string>
+
+    <!-- Avisos -->
+    <string name="disclaimer_example_prices">Los precios por defecto son de ejemplo. Ajústalos con los de tu factura.</string>
+    <string name="disclaimer_presets">Los valores de los presets son estimaciones orientativas. Puedes cambiarlos todos.</string>
+
+    <!-- Mi hogar -->
+    <string name="home_title">Mi hogar</string>
+    <string name="home_empty">Aún no has añadido electrodomésticos. Pulsa + para empezar.</string>
+    <string name="home_total_month">Total al mes</string>
+    <string name="home_total_year">Total al año</string>
+    <string name="home_total_kwh_year">%1$s kWh al año</string>
+    <string name="home_co2_year">%1$s kg de CO₂ al año (estimado)</string>
+    <string name="home_appliances">Electrodomésticos</string>
+    <string name="home_ranking">Los que más gastan</string>
+    <string name="home_distribution">Reparto del consumo</string>
+    <string name="home_tips">Consejos de ahorro</string>
+    <string name="home_item_costs">%1$s/mes · %2$s/año</string>
+    <string name="home_share_pct">%1$s %%</string>
+
+    <!-- Consejos -->
+    <string name="tip_reduce_standby">%1$s gasta %2$s al año en standby. Desenchúfalo o usa una regleta con interruptor.</string>
+    <string name="tip_shift_off_peak">Usar %1$s en horas valle te ahorraría unos %2$s al año.</string>
+    <string name="tip_top_consumer">%1$s supone el %2$s %% del consumo de tu hogar. Es el primero que conviene revisar.</string>
+    <string name="tip_thermostat">%1$s: cada grado menos en invierno (o más en verano) reduce bastante el consumo.</string>
+    <string name="tip_efficient_model">%1$s consume %2$s kWh al año. Un modelo de alta eficiencia podría gastar mucho menos; pruébalo en el comparador.</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Nuevo electrodoméstico</string>
+    <string name="editor_title_edit">Editar electrodoméstico</string>
+    <string name="editor_presets">Elige un preset</string>
+    <string name="editor_search_presets">Buscar preset</string>
+    <string name="editor_name">Nombre</string>
+    <string name="editor_category">Categoría</string>
+    <string name="editor_mode_power">Por potencia</string>
+    <string name="editor_mode_label">Por etiqueta energética</string>
+    <string name="editor_power">Potencia</string>
+    <string name="editor_unit_w" translatable="false">W</string>
+    <string name="editor_unit_kw" translatable="false">kW</string>
+    <string name="editor_annual_kwh">Consumo de la etiqueta (kWh/año)</string>
+    <string name="editor_hours">Horas al día</string>
+    <string name="editor_minutes">Minutos</string>
+    <string name="editor_days">Días por semana</string>
+    <string name="editor_duty">Ciclo de trabajo (%)</string>
+    <string name="editor_duty_help">Parte del tiempo en que funciona a plena potencia. Una nevera ronda el 35 %.</string>
+    <string name="editor_standby_section">Standby (opcional)</string>
+    <string name="editor_standby_w">Consumo en standby (W)</string>
+    <string name="editor_standby_hours">Horas en standby al día</string>
+    <string name="editor_tou_section">Horario de uso (tarifa 2.0TD)</string>
+    <string name="editor_tou_percent">Porcentajes</string>
+    <string name="editor_tou_start">Hora de inicio</string>
+    <string name="editor_peak_pct">Punta (%)</string>
+    <string name="editor_flat_pct">Llano (%)</string>
+    <string name="editor_off_peak_pct">Valle (%)</string>
+    <string name="editor_start_hour">Hora de inicio (0–23)</string>
+    <string name="editor_purchase_price">Precio de compra (€, opcional)</string>
+
+    <!-- Errores de validación -->
+    <string name="error_required">Este campo es obligatorio</string>
+    <string name="error_not_a_number">Escribe un número válido</string>
+    <string name="error_negative">No puede ser negativo</string>
+    <string name="error_not_positive">Debe ser mayor que cero</string>
+    <string name="error_hours_range">Debe estar entre 0 y 24 horas al día</string>
+    <string name="error_minutes_range">Los minutos van de 0 a 59</string>
+    <string name="error_days_range">Debe estar entre 1 y 7 días</string>
+    <string name="error_percent_range">Debe estar entre 0 y 100 %</string>
+    <string name="error_percent_sum">Los tres porcentajes deben sumar 100 %</string>
+    <string name="error_hour_of_day">La hora va de 0 a 23</string>
+    <string name="error_integer">Escribe un número entero</string>
+
+    <!-- Resultado -->
+    <string name="result_title">Resultado</string>
+    <string name="result_day">Día</string>
+    <string name="result_week">Semana</string>
+    <string name="result_month">Mes</string>
+    <string name="result_year">Año</string>
+    <string name="result_kwh">Energía</string>
+    <string name="result_energy">Energía en uso</string>
+    <string name="result_standby">Standby</string>
+    <string name="result_taxes">Impuestos (IE + IVA)</string>
+    <string name="result_total">Total</string>
+    <string name="result_annual_cost">Coste anual</string>
+    <string name="result_kwh_value">%1$s kWh</string>
+    <string name="result_not_found">Este electrodoméstico ya no existe.</string>
+
+    <!-- Comparador -->
+    <string name="compare_title">Comparador</string>
+    <string name="compare_mode_scenarios">Escenarios de uso</string>
+    <string name="compare_mode_models">Viejo frente a nuevo</string>
+    <string name="compare_scenarios_help">Compara distintas formas de usar el mismo aparato, por ejemplo la lavadora a 40 °C en punta frente a 30 °C en valle.</string>
+    <string name="compare_models_help">Compara tu aparato actual con uno nuevo para ver cuánto ahorrarías y en cuántos años amortizas la compra.</string>
+    <string name="compare_load_base">Partir de un aparato guardado</string>
+    <string name="compare_load_saved">Copiar de un aparato guardado</string>
+    <string name="compare_scenario_name">Nombre del escenario</string>
+    <string name="compare_add_scenario">Añadir escenario</string>
+    <string name="compare_remove_scenario">Quitar escenario</string>
+    <string name="compare_annual_cost">Coste anual</string>
+    <string name="compare_cheapest">Más barato</string>
+    <string name="compare_table">Detalle</string>
+    <string name="compare_col_option">Opción</string>
+    <string name="compare_col_kwh">kWh/año</string>
+    <string name="compare_col_cost">€/año</string>
+    <string name="compare_col_extra">Sobrecoste</string>
+    <string name="compare_old_model">Modelo actual</string>
+    <string name="compare_new_model">Modelo nuevo</string>
+    <string name="compare_annual_saving">Ahorro anual</string>
+    <string name="compare_payback">Retorno de la inversión</string>
+    <string name="compare_years">%1$s años</string>
+    <string name="compare_payback_never">No se amortiza (no hay ahorro)</string>
+    <string name="compare_payback_no_price">Indica el precio de compra</string>
+    <string name="home_others">Otros</string>
+
+    <!-- Mejor hora (PVPC) -->
+    <string name="pvpc_title">Mejor hora</string>
+    <string name="pvpc_refresh">Actualizar precios</string>
+    <string name="pvpc_no_data">No hay precios disponibles. Conéctate a internet para descargar el PVPC de hoy.</string>
+    <string name="pvpc_prices_for">Precios PVPC del %1$s</string>
+    <string name="pvpc_offline">Sin conexión: se muestran los últimos precios guardados (descargados el %1$s).</string>
+    <string name="pvpc_hours">Duración del uso: %1$d h</string>
+    <string name="pvpc_less_hours">Una hora menos</string>
+    <string name="pvpc_more_hours">Una hora más</string>
+    <string name="pvpc_best_window">Franja más barata</string>
+    <string name="pvpc_window">De %1$d:00 a %2$d:00</string>
+    <string name="pvpc_average_price">Precio medio</string>
+    <string name="pvpc_price_value">%1$s €/kWh</string>
+    <string name="pvpc_cost_per_use">Coste estimado por día de uso</string>
+    <string name="pvpc_hourly">Precio por hora</string>
+    <string name="pvpc_hour_label">%1$02d h</string>
+    <string name="pvpc_recommended">Recomendada</string>
+    <string name="pvpc_choose_appliance">Elegir un electrodoméstico (opcional)</string>
+    <string name="pvpc_no_appliance">Ninguno</string>
+    <string name="pvpc_disclaimer">Datos de la API pública de Red Eléctrica (apidatos.ree.es). El PVPC incluye peajes y cargos; el resto de la app usa los precios de Ajustes.</string>
+
+    <!-- Exportar, importar y compartir -->
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_export_json">Exportar todo (JSON)</string>
+    <string name="backup_export_csv">Exportar electrodomésticos (CSV)</string>
+    <string name="backup_import">Importar JSON o CSV</string>
+    <string name="backup_import_warning">Al importar se sustituyen todos los electrodomésticos guardados.</string>
+    <string name="backup_exported">Datos exportados</string>
+    <string name="backup_imported">%1$d electrodomésticos importados</string>
+    <string name="backup_error">No se ha podido leer el fichero: %1$s</string>
+    <string name="share_as_text">Compartir como texto</string>
+    <string name="share_as_image">Compartir como imagen</string>
+    <string name="share_chooser">Compartir resultado</string>
+    <string name="share_text">%1$s cuesta %2$s al año (%3$s kWh) y %4$s al mes. Calculado con WattCoste.</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Tarifa e impuestos</string>
+    <string name="settings_tariff_simple">Precio único</string>
+    <string name="settings_tariff_tou">Tarifa 2.0TD</string>
+    <string name="settings_price">Precio de la energía (€/kWh)</string>
+    <string name="settings_peak_price">Punta (€/kWh)</string>
+    <string name="settings_flat_price">Llano (€/kWh)</string>
+    <string name="settings_off_peak_price">Valle (€/kWh)</string>
+    <string name="settings_tou_schedule">Valle: 0–8 h, fines de semana y festivos nacionales. Punta: 10–14 h y 18–22 h. Llano: el resto.</string>
+    <string name="settings_electricity_tax">Impuesto eléctrico (%)</string>
+    <string name="settings_vat">IVA (%)</string>
+    <string name="settings_co2">Emisiones (kg CO₂/kWh)</string>
+    <string name="settings_reset">Restaurar valores de ejemplo</string>
+
+    <!-- Categorías -->
+    <string name="category_fridge">Frigorífico</string>
+    <string name="category_freezer">Congelador</string>
+    <string name="category_washing_machine">Lavadora</string>
+    <string name="category_dryer">Secadora</string>
+    <string name="category_dishwasher">Lavavajillas</string>
+    <string name="category_oven">Horno</string>
+    <string name="category_cooktop">Placa de cocina</string>
+    <string name="category_microwave">Microondas</string>
+    <string name="category_small_kitchen">Pequeño electrodoméstico</string>
+    <string name="category_tv">TV y ocio</string>
+    <string name="category_computer">Ordenador</string>
+    <string name="category_air_conditioner">Aire acondicionado</string>
+    <string name="category_heater">Calefacción</string>
+    <string name="category_water_heater">Agua caliente</string>
+    <string name="category_iron">Plancha</string>
+    <string name="category_hair_dryer">Secador de pelo</string>
+    <string name="category_router">Router</string>
+    <string name="category_lighting">Iluminación</string>
+    <string name="category_ev_charger">Coche eléctrico</string>
+    <string name="category_other">Otro</string>
+
+    <!-- Presets -->
+    <string name="preset_fridge">Nevera</string>
+    <string name="preset_freezer">Congelador</string>
+    <string name="preset_washing_machine">Lavadora</string>
+    <string name="preset_dryer">Secadora</string>
+    <string name="preset_dishwasher">Lavavajillas</string>
+    <string name="preset_oven">Horno</string>
+    <string name="preset_induction_cooktop">Placa de inducción</string>
+    <string name="preset_ceramic_cooktop">Vitrocerámica</string>
+    <string name="preset_microwave">Microondas</string>
+    <string name="preset_kettle">Hervidor de agua</string>
+    <string name="preset_coffee_maker">Cafetera</string>
+    <string name="preset_tv">Televisor</string>
+    <string name="preset_desktop_computer">Ordenador de sobremesa</string>
+    <string name="preset_laptop">Portátil</string>
+    <string name="preset_game_console">Videoconsola</string>
+    <string name="preset_router">Router wifi</string>
+    <string name="preset_air_conditioner">Aire acondicionado</string>
+    <string name="preset_electric_heater">Radiador eléctrico</string>
+    <string name="preset_water_heater">Termo eléctrico</string>
+    <string name="preset_iron">Plancha</string>
+    <string name="preset_hair_dryer">Secador de pelo</string>
+    <string name="preset_vacuum_cleaner">Aspiradora</string>
+    <string name="preset_led_bulb">Bombilla LED</string>
+    <string name="preset_ev_charger">Carga de coche eléctrico</string>
+</resources>

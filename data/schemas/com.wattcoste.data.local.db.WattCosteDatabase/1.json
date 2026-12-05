@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "0044dd68bca66e20ec78c01a62af11f8",
+    "entities": [
+      {
+        "tableName": "appliances",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `category` TEXT NOT NULL, `presetId` TEXT, `inputMode` TEXT NOT NULL, `powerW` TEXT, `annualKwh` TEXT, `usageMinutesPerDay` INTEGER NOT NULL, `daysPerWeek` INTEGER NOT NULL, `dutyCyclePct` TEXT NOT NULL, `standbyW` TEXT NOT NULL, `standbyHoursPerDay` TEXT NOT NULL, `touMode` TEXT NOT NULL, `peakPct` TEXT, `flatPct` TEXT, `offPeakPct` TEXT, `startHour` INTEGER, `purchasePrice` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "presetId",
+            "columnName": "presetId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "inputMode",
+            "columnName": "inputMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "powerW",
+            "columnName": "powerW",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "annualKwh",
+            "columnName": "annualKwh",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "usageMinutesPerDay",
+            "columnName": "usageMinutesPerDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "daysPerWeek",
+            "columnName": "daysPerWeek",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dutyCyclePct",
+            "columnName": "dutyCyclePct",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "standbyW",
+            "columnName": "standbyW",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "standbyHoursPerDay",
+            "columnName": "standbyHoursPerDay",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "touMode",
+            "columnName": "touMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "peakPct",
+            "columnName": "peakPct",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "flatPct",
+            "columnName": "flatPct",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "offPeakPct",
+            "columnName": "offPeakPct",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "startHour",
+            "columnName": "startHour",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "purchasePrice",
+            "columnName": "purchasePrice",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "pvpc_prices",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `hour` INTEGER NOT NULL, `priceEurPerKwh` TEXT NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`date`, `hour`))",
+        "fields": [
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hour",
+            "columnName": "hour",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priceEurPerKwh",
+            "columnName": "priceEurPerKwh",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fetchedAt",
+            "columnName": "fetchedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "date",
+            "hour"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0044dd68bca66e20ec78c01a62af11f8')"
+    ]
+  }
+}
